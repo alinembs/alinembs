@@ -9,7 +9,7 @@
 ```
 ***
 <div align="center">
-<a target="_blank" href="https://www.linkedin.com/in/aline-mariana-b83575184/">
+<a target="_blank" href="https://www.linkedin.com/in/alinembs/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
   </a>
   <a target="_blank" href="https://huggingface.co/linembs">
@@ -114,7 +114,7 @@ Co-fundadora da PR3VIA, startup de inovação em **visão computacional** dedica
 | 💼 **LUME** | [lumear.ia.br](https://lumear.ia.br) |
 | 👁 **PR3VIA** | [pr3via.com.br](https://www.pr3via.com.br) |
 | 🤗 **HuggingFace** | [huggingface.co/linembs](https://huggingface.co/linembs) |
-| 💼 **LinkedIn** | [aline-mariana-b83575184](https://www.linkedin.com/in/aline-mariana-b83575184/) |
+| 💼 **LinkedIn** | [alinembs](https://www.linkedin.com/in/alinembs/) |
 
 ***
 
