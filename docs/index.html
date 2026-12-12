@@ -1,2552 +1,1862 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Aline Mariana — Engenheira de Software, IA, Chatbots e Visão Computacional"
-    />
-    <title>Aline Mariana · Software Engineer</title>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>AlineOS 2005 · Aline Mariana</title>
+  <meta name="description" content="Portfólio de Aline Mariana Barros Silva, Engenheira de Computação (UEMA) e Software Engineer em IA, chatbots, visão computacional e IoT." />
+  <meta property="og:title" content="AlineOS 2005 · Aline Mariana" />
+  <meta property="og:description" content="Engenheira de Computação · IA & Chatbots · Visão Computacional · IoT. Abra as janelas e explore os projetos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alinembs.github.io/alinembs/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tahoma&family=VT323&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --xp-blue-dark: #0054e3;
+      --xp-blue-mid: #2580f7;
+      --xp-blue-light: #3d95ff;
+      --xp-window-bg: #ece9d8;
+      --xp-border-light: #ffffff;
+      --xp-border-shadow: #aca899;
+      --xp-border-dark: #716f64;
+      --xp-green-start: #3c9d3c;
+      --xp-green-dark: #256e25;
+    }
 
-    <!-- Fonts -->
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=zodiak@400,500,700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- jsPDF for CV generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <!-- Lucide icons -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
 
-    <style>
-      /* ========================
-   DESIGN TOKENS
-======================== */
-      :root,
-      [data-theme="light"] {
-        --color-bg: #f7f6f2;
-        --color-surface: #f9f8f5;
-        --color-surface-2: #fbfbf9;
-        --color-surface-offset: #f3f0ec;
-        --color-surface-offset-2: #edeae5;
-        --color-surface-dynamic: #e6e4df;
-        --color-divider: #dcd9d5;
-        --color-border: #d4d1ca;
-        --color-text: #28251d;
-        --color-text-muted: #7a7974;
-        --color-text-faint: #bab9b4;
-        --color-text-inverse: #f9f8f4;
-        --color-primary: #01696f;
-        --color-primary-hover: #0c4e54;
-        --color-primary-highlight: #cedcd8;
-        --color-warning: #964219;
-        --color-success: #437a22;
-        --color-blue: #006494;
-        --color-purple: #7a39bb;
-        --radius-sm: 0.375rem;
-        --radius-md: 0.5rem;
-        --radius-lg: 0.75rem;
-        --radius-xl: 1rem;
-        --radius-full: 9999px;
-        --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
-        --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.08);
-        --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.12);
-        --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-        --space-1: 0.25rem;
-        --space-2: 0.5rem;
-        --space-3: 0.75rem;
-        --space-4: 1rem;
-        --space-5: 1.25rem;
-        --space-6: 1.5rem;
-        --space-8: 2rem;
-        --space-10: 2.5rem;
-        --space-12: 3rem;
-        --space-16: 4rem;
-        --space-20: 5rem;
-        --space-24: 6rem;
-        --font-display: "Zodiak", Georgia, serif;
-        --font-body: "Satoshi", "Inter", sans-serif;
-        --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-        --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
-        --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-        --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
-        --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
-        --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
-        --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
-        --content-narrow: 640px;
-        --content-default: 960px;
-        --content-wide: 1200px;
-      }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Tahoma', 'Trebuchet MS', 'Segoe UI', 'Inter', sans-serif;
+      font-size: 13px;
+      touch-action: manipulation;
+    }
 
-      [data-theme="dark"] {
-        --color-bg: #0f0f0d;
-        --color-surface: #161614;
-        --color-surface-2: #1c1c1a;
-        --color-surface-offset: #1a1a18;
-        --color-surface-offset-2: #202020;
-        --color-surface-dynamic: #2a2a28;
-        --color-divider: #242422;
-        --color-border: #313130;
-        --color-text: #e2e0dd;
-        --color-text-muted: #8a8a86;
-        --color-text-faint: #555552;
-        --color-text-inverse: #1a1a18;
-        --color-primary: #3fa8af;
-        --color-primary-hover: #2a8f96;
-        --color-primary-highlight: #1a3535;
-        --color-warning: #d4855a;
-        --color-success: #6daa45;
-        --color-blue: #5591c7;
-        --color-purple: #a86fdf;
-        --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.25);
-        --shadow-md: 0 4px 12px oklch(0 0 0 / 0.4);
-        --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.55);
-      }
+    /* Wallpapers Clássicos */
+    .wp-bliss {
+      background:
+        radial-gradient(ellipse 140% 55% at 25% 98%, #5ca927 0%, #3d8714 55%, transparent 56%),
+        radial-gradient(ellipse 150% 60% at 82% 102%, #72bd35 0%, #4b961b 58%, transparent 59%),
+        radial-gradient(circle at 75% 22%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.45) 14%, transparent 32%),
+        radial-gradient(circle at 28% 28%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 18%, transparent 38%),
+        linear-gradient(180deg, #2167d6 0%, #4b92f2 45%, #9ec8fa 72%, #5ea829 73%, #3c8213 100%);
+    }
 
-      /* ========================
-   BASE RESET
-======================== */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-        -webkit-font-smoothing: antialiased;
-        scroll-padding-top: 5rem;
-      }
-      body {
-        min-height: 100dvh;
-        font-family: var(--font-body);
-        font-size: var(--text-base);
-        color: var(--color-text);
-        background: var(--color-bg);
-        line-height: 1.6;
-        transition:
-          background var(--transition),
-          color var(--transition);
-      }
-      img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      button {
-        cursor: pointer;
-        background: none;
-        border: none;
-        font: inherit;
-        color: inherit;
-      }
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6 {
-        text-wrap: balance;
-        line-height: 1.2;
-      }
-      p,
-      li {
-        text-wrap: pretty;
-        max-width: 68ch;
-      }
-      ::selection {
-        background: oklch(from var(--color-primary) l c h / 0.25);
-        color: var(--color-text);
-      }
-      :focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 3px;
-        border-radius: var(--radius-sm);
-      }
+    .wp-azul {
+      background: linear-gradient(135deg, #003399 0%, #0058e6 45%, #3a8ef6 80%, #1941a5 100%);
+    }
 
-      /* ========================
-   LAYOUT
-======================== */
-      .container {
-        max-width: var(--content-default);
-        margin-inline: auto;
-        padding-inline: var(--space-6);
-      }
-      .container--wide {
-        max-width: var(--content-wide);
-        margin-inline: auto;
-        padding-inline: var(--space-6);
-      }
-      section {
-        padding-block: clamp(var(--space-12), 8vw, var(--space-24));
-      }
+    .wp-matrix {
+      background:
+        radial-gradient(circle at 50% 50%, #062b12 0%, #010b04 100%);
+    }
 
-      /* ========================
-   NAVBAR
-======================== */
-      .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: var(--space-4) var(--space-6);
-        background: oklch(from var(--color-bg) l c h / 0.85);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--color-border);
-        transition:
-          background var(--transition),
-          border-color var(--transition);
-      }
-      .navbar__logo {
-        font-family: var(--font-display);
-        font-size: var(--text-lg);
-        font-weight: 700;
-        color: var(--color-primary);
-        letter-spacing: -0.02em;
-      }
-      .navbar__links {
-        display: flex;
-        align-items: center;
-        gap: var(--space-6);
-        list-style: none;
-      }
-      .navbar__links a {
-        font-size: var(--text-sm);
-        color: var(--color-text-muted);
-        transition: color var(--transition);
-      }
-      .navbar__links a:hover {
-        color: var(--color-text);
-      }
-      .theme-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: var(--radius-full);
-        color: var(--color-text-muted);
-        border: 1px solid var(--color-border);
-        transition:
-          color var(--transition),
-          border-color var(--transition),
-          background var(--transition);
-      }
-      .theme-toggle:hover {
-        color: var(--color-text);
-        background: var(--color-surface-offset);
-      }
-      .hamburger {
-        display: none;
-      }
+    .wp-sunset {
+      background: linear-gradient(180deg, #1b1448 0%, #6b2467 38%, #d9534f 72%, #f0ad4e 100%);
+    }
 
-      /* ========================
-   HERO
-======================== */
-      .hero {
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        padding-top: 6rem;
-        background:
-          radial-gradient(
-            ellipse 80% 60% at 60% 40%,
-            oklch(from var(--color-primary) l c h / 0.07) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 40% 40% at 10% 80%,
-            oklch(from var(--color-purple) l c h / 0.04) 0%,
-            transparent 50%
-          );
-        text-align: center;
-      }
-      .hero__eyebrow {
-        font-size: var(--text-sm);
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--color-primary);
-        margin-bottom: var(--space-4);
-      }
-      .hero__name {
-        font-family: var(--font-display);
-        font-size: var(--text-hero);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        color: var(--color-text);
-        line-height: 1;
-        margin-bottom: var(--space-4);
-      }
-      .hero__roles {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--space-2);
-        margin-bottom: var(--space-8);
-      }
-      .hero__role {
-        font-size: var(--text-sm);
-        padding: var(--space-1) var(--space-4);
-        border-radius: var(--radius-full);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        color: var(--color-text-muted);
-      }
-      .hero__role--primary {
-        background: var(--color-primary-highlight);
-        border-color: oklch(from var(--color-primary) l c h / 0.3);
-        color: var(--color-primary);
-      }
-      .hero__desc {
-        font-size: var(--text-lg);
-        color: var(--color-text-muted);
-        max-width: 52ch;
-        margin: 0 auto var(--space-10);
-        line-height: 1.65;
-      }
-      .hero__actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--space-4);
-      }
+    /* Ícones da Área de Trabalho */
+    .desktop-icon {
+      width: 84px;
+      padding: 6px 4px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.1s;
+    }
 
-      /* ========================
-   BUTTONS
-======================== */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        padding: 0.6em 1.4em;
-        font-size: var(--text-sm);
-        font-weight: 600;
-        border-radius: var(--radius-lg);
-        border: 1px solid transparent;
-        transition: all var(--transition);
-        white-space: nowrap;
-      }
-      .btn--primary {
-        background: var(--color-primary);
-        color: #fff;
-      }
-      .btn--primary:hover {
-        background: var(--color-primary-hover);
-      }
-      .btn--ghost {
-        background: transparent;
-        border-color: var(--color-border);
-        color: var(--color-text);
-      }
-      .btn--ghost:hover {
-        background: var(--color-surface-offset);
-        border-color: var(--color-text-faint);
-      }
-      .btn--outline {
-        background: transparent;
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-      }
-      .btn--outline:hover {
-        background: var(--color-primary-highlight);
-      }
+    .desktop-icon:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px dotted rgba(255, 255, 255, 0.55);
+    }
 
-      /* ========================
-   SOCIAL LINKS
-======================== */
-      .hero__socials {
-        display: flex;
-        justify-content: center;
-        gap: var(--space-4);
-        margin-top: var(--space-8);
-      }
-      .social-link {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        font-size: var(--text-xs);
-        color: var(--color-text-muted);
-        padding: var(--space-2) var(--space-3);
-        border-radius: var(--radius-md);
-        border: 1px solid var(--color-border);
-        background: var(--color-surface);
-        transition: all var(--transition);
-      }
-      .social-link:hover {
-        color: var(--color-text);
-        border-color: var(--color-text-faint);
-        background: var(--color-surface-offset);
-      }
+    .desktop-icon.selected {
+      background: rgba(11, 97, 255, 0.45);
+      border: 1px dotted #ffffff;
+    }
 
-      /* ========================
-   SECTION HEADERS
-======================== */
-      .section-label {
-        font-size: var(--text-xs);
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--color-primary);
-        margin-bottom: var(--space-3);
+    .desktop-icon span {
+      color: #ffffff;
+      text-shadow: 1px 1px 2px #000000, 0 0 4px rgba(0, 0, 0, 0.9);
+      font-size: 11.5px;
+      line-height: 1.2;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    /* Janelas Estilo Windows XP 2005 */
+    .xp-window {
+      position: absolute;
+      background: var(--xp-window-bg);
+      border: 3px solid #0055ea;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+      box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px #53a0ff;
+      display: flex;
+      flex-direction: column;
+      min-width: 280px;
+      min-height: 200px;
+      overflow: hidden;
+    }
+
+    .xp-window.inactive {
+      border-color: #7697e7;
+      box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .xp-titlebar {
+      height: 32px;
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
+      padding: 0 6px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      font-weight: bold;
+      font-size: 12.5px;
+      text-shadow: 1px 1px 1px #001f7a;
+      cursor: move;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+
+    .xp-window.inactive .xp-titlebar {
+      background: linear-gradient(180deg, #9db9eb 0%, #7697e7 15%, #7697e7 85%, #5a7edc 100%);
+      color: #e6eefc;
+      text-shadow: none;
+    }
+
+    .xp-win-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      border: 1px solid #ffffff;
+      color: white;
+      font-weight: bold;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+      line-height: 1;
+    }
+
+    @media (pointer: coarse), (max-width: 1024px) {
+      .xp-titlebar {
+        height: 38px;
       }
-      .section-title {
-        font-family: var(--font-display);
-        font-size: var(--text-2xl);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--color-text);
-        margin-bottom: var(--space-4);
+      .xp-win-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
       }
-      .section-desc {
-        font-size: var(--text-base);
-        color: var(--color-text-muted);
-        max-width: 56ch;
-        margin-bottom: var(--space-12);
-      }
-      .divider {
+    }
+
+    .xp-win-btn-blue {
+      background: linear-gradient(180deg, #4b9aff 0%, #1c66e5 50%, #124ec7 100%);
+    }
+
+    .xp-win-btn-blue:hover {
+      filter: brightness(1.12);
+    }
+
+    .xp-win-btn-close {
+      background: linear-gradient(180deg, #f37b63 0%, #dc381d 50%, #b51f08 100%);
+    }
+
+    .xp-win-btn-close:hover {
+      filter: brightness(1.15);
+    }
+
+    /* Bordas em Relevo Retrô */
+    .xp-inset {
+      border-top: 2px solid var(--xp-border-dark);
+      border-left: 2px solid var(--xp-border-dark);
+      border-right: 2px solid var(--xp-border-light);
+      border-bottom: 2px solid var(--xp-border-light);
+      background: #ffffff;
+    }
+
+    .xp-outset-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d2c2 100%);
+      border: 1px solid #003c74;
+      border-radius: 3px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 1px 1px rgba(0,0,0,0.12);
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.08s;
+    }
+
+    .xp-outset-btn:hover {
+      box-shadow: inset 0 0 0 1px #f8b330, 0 1px 2px rgba(0,0,0,0.18);
+    }
+
+    .xp-outset-btn:active {
+      background: #dedad0;
+      transform: translateY(1px);
+    }
+
+    /* Barra de Tarefas Inferior */
+    .xp-taskbar {
+      height: 40px;
+      background: linear-gradient(180deg, #3168d5 0%, #4993e6 9%, #235cd8 18%, #225ad6 92%, #1941a5 100%);
+      border-top: 1px solid #63a3f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 9999;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    /* Botão Iniciar Verde Clássico */
+    .xp-start-btn {
+      height: 100%;
+      padding: 0 16px 0 10px;
+      background: radial-gradient(circle at 30% 25%, #73d169 0%, #3da636 45%, #287d22 90%, #1d5e18 100%);
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 12px;
+      border-right: 2px solid #1b5917;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55), 2px 0 5px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 15px;
+      text-shadow: 1px 1px 2px #144511;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .xp-start-btn:hover {
+      filter: brightness(1.07);
+    }
+
+    .xp-start-btn.active {
+      background: radial-gradient(circle at 30% 25%, #2b7b24 0%, #24681e 60%, #174913 100%);
+      box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Abas da Barra de Tarefas */
+    .task-tab {
+      height: 26px;
+      min-width: 110px;
+      max-width: 175px;
+      padding: 0 8px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #4b8cf5 0%, #2a6ae0 50%, #1f56c4 100%);
+      border: 1px solid #15409c;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: white;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .task-tab.active {
+      background: linear-gradient(180deg, #17439e 0%, #1b4db5 50%, #235cd6 100%);
+      box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.55);
+      border-color: #0e2d70;
+      font-weight: bold;
+    }
+
+    /* Bandeja do Sistema (System Tray) */
+    .xp-tray {
+      height: 100%;
+      padding: 0 12px;
+      background: linear-gradient(180deg, #1796ee 0%, #1384dc 20%, #0f72c7 88%, #0b5ba3 100%);
+      border-left: 1px solid #0b498c;
+      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    /* Barra de Progresso Segmentada Clássica XP */
+    .xp-progress-track {
+      height: 16px;
+      background: #ffffff;
+      border: 1px solid #686868;
+      border-radius: 3px;
+      padding: 2px;
+      box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .xp-progress-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #28d128 0px,
+        #28d128 8px,
+        #ffffff 8px,
+        #ffffff 10px
+      );
+      transition: width 0.6s ease-out;
+    }
+
+    /* Menu Iniciar */
+    .xp-start-menu {
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      width: 340px;
+      max-width: 94vw;
+      max-height: calc(100dvh - 48px);
+      background: #ffffff;
+      border: 2px solid #0055ea;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      box-shadow: 4px -4px 18px rgba(0, 0, 0, 0.45);
+      z-index: 10000;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar retrô */
+    ::-webkit-scrollbar {
+      width: 15px;
+      height: 15px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1efe2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #d5e2f9, #b5ccf4);
+      border: 1px solid #7f9db9;
+      border-radius: 2px;
+    }
+
+    /* Seleção de texto permitida dentro de inputs e bloco de notas */
+    .selectable, input, textarea {
+      user-select: text !important;
+    }
+
+    /* Balão de notificação da bandeja */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .xp-balloon {
+      animation: popIn 0.25s ease-out;
+    }
+
+    /* Responsividade Mobile e Tablet para Janelas e Ícones */
+    @media (max-width: 767px) {
+      .desktop-icon {
         width: 100%;
-        height: 1px;
-        background: var(--color-divider);
-        margin-block: var(--space-2);
+        max-width: 96px;
+        padding: 8px 4px;
       }
+      .xp-window.is-maximized {
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: calc(100dvh - 40px) !important;
+        border-radius: 0 !important;
+        border-width: 2px !important;
+      }
+      .xp-window:not(.is-maximized) {
+        max-width: calc(100vw - 12px) !important;
+        max-height: calc(100dvh - 52px) !important;
+      }
+      .task-tab {
+        min-width: 48px;
+        max-width: 105px;
+        padding: 0 6px;
+      }
+    }
+  </style>
+</head>
+<body class="wp-bliss" id="desktopBody">
 
-      /* ========================
-   ABOUT
-======================== */
-      .about__grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-12);
-        align-items: start;
-      }
-      .about__text p {
-        color: var(--color-text-muted);
-        margin-bottom: var(--space-5);
-        line-height: 1.75;
-      }
-      .about__text p strong {
-        color: var(--color-text);
-      }
-      .about__stats {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-4);
-      }
-      .stat-card {
-        padding: var(--space-5);
-        border-radius: var(--radius-lg);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-      }
-      .stat-card--link {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        cursor: pointer;
-        transition:
-          transform var(--transition),
-          box-shadow var(--transition),
-          border-color var(--transition);
-      }
-      .stat-card--link:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
-        border-color: oklch(from var(--color-primary) l c h / 0.35);
-      }
-      .stat-card__num {
-        font-family: var(--font-display);
-        font-size: var(--text-2xl);
-        font-weight: 700;
-        color: var(--color-primary);
-        line-height: 1;
-        margin-bottom: var(--space-1);
-      }
-      .stat-card__label {
-        font-size: var(--text-xs);
-        color: var(--color-text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-
-      /* ========================
-   SKILLS
-======================== */
-      .skills-section {
-        background: var(--color-surface);
-      }
-      .skills__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: var(--space-4);
-      }
-      .skill-group {
-        padding: var(--space-5);
-        border-radius: var(--radius-lg);
-        background: var(--color-bg);
-        border: 1px solid var(--color-border);
-      }
-      .skill-group__title {
-        font-size: var(--text-xs);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--color-primary);
-        margin-bottom: var(--space-3);
-      }
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-      }
-      .skill-tag {
-        font-size: var(--text-xs);
-        padding: var(--space-1) var(--space-2);
-        border-radius: var(--radius-sm);
-        background: var(--color-surface-offset);
-        color: var(--color-text-muted);
-        border: 1px solid oklch(from var(--color-text) l c h / 0.08);
-      }
-
-      /* ========================
-   EXPERIENCE
-======================== */
-      .experience__list {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-6);
-      }
-      .exp-card {
-        padding: var(--space-6) var(--space-8);
-        border-radius: var(--radius-xl);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: var(--space-4);
-        transition:
-          box-shadow var(--transition),
-          border-color var(--transition);
-      }
-      .exp-card:hover {
-        box-shadow: var(--shadow-md);
-        border-color: oklch(from var(--color-primary) l c h / 0.3);
-      }
-      .exp-card__company {
-        font-size: var(--text-xs);
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-primary);
-        margin-bottom: var(--space-1);
-      }
-      .exp-card__title {
-        font-family: var(--font-display);
-        font-size: var(--text-lg);
-        font-weight: 600;
-        color: var(--color-text);
-        margin-bottom: var(--space-3);
-      }
-      .exp-card__desc {
-        font-size: var(--text-sm);
-        color: var(--color-text-muted);
-        line-height: 1.7;
-        margin-bottom: var(--space-4);
-        max-width: 65ch;
-      }
-      .exp-card__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-      }
-      .tag {
-        font-size: var(--text-xs);
-        padding: var(--space-1) var(--space-3);
-        border-radius: var(--radius-full);
-        background: var(--color-surface-offset);
-        color: var(--color-text-muted);
-        border: 1px solid var(--color-border);
-      }
-      .exp-card__period {
-        font-size: var(--text-xs);
-        color: var(--color-text-faint);
-        text-align: right;
-        white-space: nowrap;
-      }
-      .exp-card__type {
-        font-size: var(--text-xs);
-        color: var(--color-success);
-        font-weight: 600;
-        text-align: right;
-      }
-
-      /* ========================
-   PROJECTS
-======================== */
-      .projects-section {
-        background: var(--color-surface);
-      }
-      .projects__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-        gap: var(--space-6);
-      }
-      .project-card {
-        border-radius: var(--radius-xl);
-        background: var(--color-bg);
-        border: 1px solid var(--color-border);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition:
-          box-shadow var(--transition),
-          transform var(--transition),
-          border-color var(--transition);
-      }
-      .project-card:hover {
-        box-shadow: var(--shadow-lg);
-        transform: translateY(-3px);
-        border-color: oklch(from var(--color-primary) l c h / 0.35);
-      }
-      .project-card__header {
-        padding: var(--space-6) var(--space-6) var(--space-4);
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-      }
-      .project-card__icon {
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius-md);
-        background: var(--color-primary-highlight);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--color-primary);
-      }
-      .project-card__links {
-        display: flex;
-        gap: var(--space-2);
-      }
-      .project-card__link {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: var(--radius-md);
-        color: var(--color-text-muted);
-        border: 1px solid var(--color-border);
-        transition: all var(--transition);
-      }
-      .project-card__link:hover {
-        color: var(--color-primary);
-        border-color: var(--color-primary);
-      }
-      .project-card__body {
-        padding: 0 var(--space-6) var(--space-6);
-        flex: 1;
-      }
-      .project-card__title {
-        font-family: var(--font-display);
-        font-size: var(--text-lg);
-        font-weight: 600;
-        color: var(--color-text);
-        margin-bottom: var(--space-2);
-      }
-      .project-card__desc {
-        font-size: var(--text-sm);
-        color: var(--color-text-muted);
-        line-height: 1.65;
-        margin-bottom: var(--space-4);
-      }
-      .project-card__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-      }
-      .project-card__tag {
-        font-size: var(--text-xs);
-        padding: 2px var(--space-2);
-        border-radius: var(--radius-sm);
-        background: var(--color-surface-offset);
-        color: var(--color-text-muted);
-      }
-
-      /* ========================
-   CV GENERATOR
-======================== */
-      .cv-section {
-        background: radial-gradient(
-          ellipse 70% 50% at 50% 50%,
-          oklch(from var(--color-primary) l c h / 0.06) 0%,
-          transparent 70%
-        );
-        text-align: center;
-      }
-      .cv-card {
-        max-width: 540px;
-        margin: 0 auto;
-        padding: var(--space-10) var(--space-8);
-        border-radius: var(--radius-xl);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        box-shadow: var(--shadow-lg);
-      }
-      .cv-card__icon {
-        width: 56px;
-        height: 56px;
-        border-radius: var(--radius-lg);
-        background: var(--color-primary-highlight);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--color-primary);
-        margin: 0 auto var(--space-5);
-      }
-      .cv-card h3 {
-        font-family: var(--font-display);
-        font-size: var(--text-xl);
-        font-weight: 700;
-        margin-bottom: var(--space-3);
-      }
-      .cv-card p {
-        color: var(--color-text-muted);
-        font-size: var(--text-sm);
-        max-width: 38ch;
-        margin: 0 auto var(--space-6);
-      }
-      #cv-status {
-        font-size: var(--text-xs);
-        color: var(--color-text-faint);
-        margin-top: var(--space-3);
-        min-height: 1.4em;
-      }
-
-      /* ========================
-   CONTACT
-======================== */
-      .contact__grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-12);
-        align-items: center;
-      }
-      .contact__info h2 {
-        font-family: var(--font-display);
-        font-size: var(--text-2xl);
-        font-weight: 700;
-        margin-bottom: var(--space-5);
-      }
-      .contact__info p {
-        color: var(--color-text-muted);
-        margin-bottom: var(--space-6);
-      }
-      .contact__links {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-      }
-      .contact-link {
-        display: flex;
-        align-items: center;
-        gap: var(--space-3);
-        padding: var(--space-4) var(--space-5);
-        border-radius: var(--radius-lg);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        color: var(--color-text);
-        font-size: var(--text-sm);
-        transition: all var(--transition);
-      }
-      .contact-link:hover {
-        border-color: var(--color-primary);
-        background: var(--color-primary-highlight);
-        color: var(--color-primary);
-      }
-      .contact-link__icon {
-        color: var(--color-text-muted);
-        flex-shrink: 0;
-      }
-      .contact-link:hover .contact-link__icon {
-        color: var(--color-primary);
-      }
-      .contact-link__text {
-        flex: 1;
-      }
-      .contact-link__label {
-        font-weight: 600;
-      }
-      .contact-link__value {
-        font-size: var(--text-xs);
-        color: var(--color-text-faint);
-      }
-      .contact__cta-box {
-        padding: var(--space-10) var(--space-8);
-        border-radius: var(--radius-xl);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        text-align: center;
-      }
-      .contact__cta-box h3 {
-        font-family: var(--font-display);
-        font-size: var(--text-xl);
-        margin-bottom: var(--space-3);
-      }
-      .contact__cta-box p {
-        color: var(--color-text-muted);
-        font-size: var(--text-sm);
-        margin: 0 auto var(--space-6);
-      }
-
-      /* ========================
-   FOOTER
-======================== */
-      footer {
-        border-top: 1px solid var(--color-divider);
-        padding: var(--space-8) 0;
-      }
-      .footer__inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: var(--space-4);
-      }
-      .footer__copy {
-        font-size: var(--text-xs);
-        color: var(--color-text-faint);
-      }
-      .footer__links {
-        display: flex;
-        gap: var(--space-6);
-      }
-      .footer__links a {
-        font-size: var(--text-xs);
-        color: var(--color-text-faint);
-        transition: color var(--transition);
-      }
-      .footer__links a:hover {
-        color: var(--color-primary);
-      }
-
-      /* ========================
-   MOBILE NAV DRAWER
-======================== */
-      .mobile-menu {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        background: oklch(from var(--color-bg) l c h / 0.97);
-        backdrop-filter: blur(16px);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-8);
-      }
-      .mobile-menu.open {
-        display: flex;
-      }
-      .mobile-menu a {
-        font-family: var(--font-display);
-        font-size: var(--text-xl);
-        font-weight: 600;
-        color: var(--color-text);
-        transition: color var(--transition);
-      }
-      .mobile-menu a:hover {
-        color: var(--color-primary);
-      }
-      .mobile-menu__close {
-        position: absolute;
-        top: var(--space-5);
-        right: var(--space-6);
-        color: var(--color-text-muted);
-        display: flex;
-      }
-
-      /* ========================
-   RESPONSIVE
-======================== */
-      @media (max-width: 768px) {
-        .navbar__links {
-          display: none;
-        }
-        .hamburger {
-          display: flex;
-          align-items: center;
-          color: var(--color-text-muted);
-        }
-        .about__grid {
-          grid-template-columns: 1fr;
-        }
-        .about__stats {
-          grid-template-columns: 1fr 1fr;
-        }
-        .contact__grid {
-          grid-template-columns: 1fr;
-        }
-        .exp-card {
-          grid-template-columns: 1fr;
-        }
-        .exp-card__period {
-          text-align: left;
-        }
-      }
-      @media (max-width: 480px) {
-        .hero__name {
-          letter-spacing: -0.02em;
-        }
-        .about__stats {
-          grid-template-columns: 1fr;
-        }
-        .container,
-        .container--wide {
-          padding-inline: var(--space-4);
-        }
-      }
-
-      /* ========================
-   SCROLL ANIMATIONS
-======================== */
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition:
-          opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-delay-1 {
-        transition-delay: 0.1s;
-      }
-      .reveal-delay-2 {
-        transition-delay: 0.2s;
-      }
-      .reveal-delay-3 {
-        transition-delay: 0.3s;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .reveal {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- ==================== NAVBAR ==================== -->
-    <nav class="navbar">
-      <span class="navbar__logo">ambs</span>
-      <ul class="navbar__links" role="list">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#curriculo">Currículo</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-      <div style="display: flex; gap: var(--space-3); align-items: center">
-        <button
-          class="theme-toggle"
-          data-theme-toggle
-          aria-label="Alternar tema"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  <!-- Área de Trabalho Principal -->
+  <main id="desktopArea" class="relative w-full h-[calc(100dvh-40px)] overflow-hidden p-3 sm:p-4">
+    
+    <!-- Grade de Ícones Responsiva (Grid 3 colunas no mobile, fluxo vertical no tablet/desktop) -->
+    <div id="iconGrid" class="grid grid-cols-3 sm:flex sm:flex-col sm:flex-wrap sm:content-start gap-2 sm:gap-3 w-full sm:w-fit sm:h-full z-10 relative">
+      
+      <!-- 1. Sobre Mim.txt -->
+      <div class="desktop-icon" data-app="about" ondblclick="openApp('about')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <path fill="#fff" stroke="#4b6cb7" stroke-width="2" d="M10 4h20l10 10v30H10z"/>
+            <path fill="#cfe0fc" d="M30 4v10h10z"/>
+            <path stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" d="M15 20h18M15 26h18M15 32h12"/>
           </svg>
-        </button>
-        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
+        </div>
+        <span>Sobre Mim.txt</span>
       </div>
-    </nav>
 
-    <!-- ==================== MOBILE MENU ==================== -->
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
-      <button
-        class="mobile-menu__close"
-        id="menu-close"
-        aria-label="Fechar menu"
-      >
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <a href="#sobre" class="mobile-nav-link">Sobre</a>
-      <a href="#experiencia" class="mobile-nav-link">Experiência</a>
-      <a href="#projetos" class="mobile-nav-link">Projetos</a>
-      <a href="#curriculo" class="mobile-nav-link">Currículo</a>
-      <a href="#contato" class="mobile-nav-link">Contato</a>
+      <!-- 2. Meus Projetos -->
+      <div class="desktop-icon" data-app="projects" ondblclick="openApp('projects')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <path fill="#f59e0b" d="M4 12c0-2.2 1.8-4 4-4h11l4 4h17c2.2 0 4 1.8 4 4v22c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4V12z"/>
+            <path fill="#fcd34d" d="M4 17h40v21c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4V17z"/>
+            <rect x="14" y="23" width="20" height="12" rx="2" fill="#fff" opacity="0.7"/>
+          </svg>
+        </div>
+        <span>Meus Projetos</span>
+      </div>
+
+      <!-- 3. Habilidades.exe -->
+      <div class="desktop-icon" data-app="skills" ondblclick="openApp('skills')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <rect x="6" y="8" width="36" height="32" rx="3" fill="#e5e7eb" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="6" y="8" width="36" height="7" fill="#2563eb"/>
+            <circle cx="37" cy="11.5" r="1.5" fill="#ef4444"/>
+            <path d="M15 23l5 4-5 4M23 31h10" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <span>Habilidades.exe</span>
+      </div>
+
+      <!-- 4. Currículo.pdf -->
+      <div class="desktop-icon" data-app="cv" ondblclick="openApp('cv')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <path fill="#fff" stroke="#b91c1c" stroke-width="2" d="M10 4h20l10 10v30H10z"/>
+            <path fill="#fecaca" d="M30 4v10h10z"/>
+            <rect x="6" y="26" width="26" height="12" rx="2" fill="#dc2626"/>
+            <text x="19" y="35" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="8" font-weight="bold" fill="#fff">PDF</text>
+          </svg>
+        </div>
+        <span>Currículo.pdf</span>
+      </div>
+
+      <!-- 5. Contato.msg -->
+      <div class="desktop-icon" data-app="contact" ondblclick="openApp('contact')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <rect x="5" y="11" width="38" height="26" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M6 13l18 14L42 13" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="38" cy="34" r="7" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+            <path d="M35 34l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>Contato.msg</span>
+      </div>
+
+      <!-- 6. Lixeira -->
+      <div class="desktop-icon" data-app="recycle" ondblclick="openApp('recycle')" onclick="selectIcon(this)">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow">
+            <path fill="#93c5fd" stroke="#1e40af" stroke-width="2" d="M12 14h24l-2.5 27c-.2 1.7-1.6 3-3.3 3H17.8c-1.7 0-3.1-1.3-3.3-3L12 14z"/>
+            <rect x="9" y="10" width="30" height="4" rx="2" fill="#60a5fa" stroke="#1e40af" stroke-width="1.5"/>
+            <path stroke="#1e40af" stroke-width="2" stroke-linecap="round" d="M19 20v17M24 20v17M29 20v17"/>
+          </svg>
+        </div>
+        <span>Lixeira</span>
+      </div>
+
     </div>
 
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" id="inicio">
-      <div
-        class="container"
-        style="display: flex; flex-direction: column; align-items: center"
-      >
-        <p class="hero__eyebrow reveal">
-          Engenheira de Software · IA & Chatbots · Visão Computacional
-        </p>
-        <h1 class="hero__name reveal reveal-delay-1">Aline<br />Mariana</h1>
-        <div class="hero__roles reveal reveal-delay-2">
-          <span class="hero__role hero__role--primary">🤖 AI & NLP</span>
-          <span class="hero__role hero__role--primary">👁 Visão Computacional</span>
-          <span class="hero__role hero__role--primary">🐍 Python · FastAPI</span>
-          <span class="hero__role hero__role--primary">⚡ LangChain · LangGraph</span>
-          <span class="hero__role hero__role--primary">🔌 IoT · ESP32</span>
+    <!-- Container onde as Janelas Abertas serão renderizadas -->
+    <div id="windowsContainer"></div>
+
+    <!-- Balão de Boas-Vindas estilo XP na Bandeja -->
+    <div id="welcomeBalloon" class="xp-balloon fixed bottom-12 right-3 left-3 sm:left-auto sm:w-72 bg-[#ffffe1] border border-black rounded-md shadow-lg p-3 z-[9990] text-xs text-gray-900">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-1.5 font-bold text-[#003399]">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px]">i</span>
+          <span>Atualização instalada com sucesso</span>
         </div>
-        <p class="hero__desc reveal reveal-delay-2">
-        Formada em Engenharia da Computação. Desenvolvo sistemas
-          inteligentes de chatbots financeiros, educacionais a visão
-          computacional para drones e câmeras de vigilância.
-        </p>
-        <div class="hero__actions reveal reveal-delay-3">
-          <a href="#projetos" class="btn btn--primary">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
-              />
-            </svg>
-            Ver Projetos
-          </a>
-          <a href="#curriculo" class="btn btn--ghost">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-              />
-              <polyline points="14,2 14,8 20,8" />
-            </svg>
-            Baixar CV
-          </a>
-        </div>
-        <div class="hero__socials reveal reveal-delay-3">
-          <a
-            href="https://github.com/alinembs"
-            target="_blank"
-            rel="noopener"
-            class="social-link"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-              />
-            </svg>
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/aline-mariana-b83575184/"
-            target="_blank"
-            rel="noopener"
-            class="social-link"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-              />
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            href="https://huggingface.co/linembs"
-            target="_blank"
-            rel="noopener"
-            class="social-link"
-          >
-            🤗 HuggingFace
-          </a>
-        </div>
+        <button onclick="closeBalloon()" class="w-4 h-4 flex items-center justify-center border border-gray-400 bg-gray-100 hover:bg-red-500 hover:text-white rounded text-[10px] leading-none">✕</button>
       </div>
-    </section>
+      <p class="mt-1.5 leading-relaxed">
+        🎓 <strong>Engenharia de Computação (UEMA)</strong> concluída em jul/2026. Clique duas vezes nos ícones (ou toque no celular) ou abra o menu <strong>Iniciar</strong> para explorar o portfólio de <strong>Aline Mariana</strong>.
+      </p>
+    </div>
 
-    <!-- ==================== SOBRE ==================== -->
-    <section id="sobre">
-      <div class="container">
-        <p class="section-label reveal">Sobre mim</p>
-        <div class="about__grid">
-          <div class="about__text">
-            <h2 class="section-title reveal">
-              Construindo IA que<br />impacta pessoas
-            </h2>
-            <p class="reveal reveal-delay-1">
-                Formada em <strong>Engenharia de Computação</strong> pela
-              UEMA. Tenho foco em projetos em Inteligência Artificial, Processamento de
-              Linguagem Natural e Visão Computacional. Atuo como desenvolvedora
-              de sistemas e pesquisadora em duas frentes ativas: chatbots de
-              gestão financeira e inspeção inteligente com visão computacional.
-            </p>
-            <p class="reveal reveal-delay-1">
-              Tenho interesse em sistemas embarcados e IoT, explorando
-              tecnologias como <strong>ESP32, Arduino e MQTT</strong>. Ao longo
-              da minha experiência, venho aplicando Python, Java (Spring),
-              React, Next.js, TypeScript e PostgreSQL em projetos de alto
-              impacto.
-            </p>
-            <p class="reveal reveal-delay-2">
-               Busco desafios que unam <strong>IA, automação e inovação tecnológica</strong>, seja
-              em startups, pesquisa aplicada ou projetos de impacto social.
-            </p>
-          </div>
-          <div class="about__stats reveal reveal-delay-2">
-            <div class="stat-card">
-              <div class="stat-card__num">2+</div>
-              <div class="stat-card__label">Anos em IA/ML</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__num">2</div>
-              <div class="stat-card__label">Empresas ativas</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__num">10+</div>
-              <div class="stat-card__label">Tecnologias</div>
-            </div>
-            <a
-              href="https://laca-ufopa.com.br/produtos"
-              target="_blank"
-              rel="noopener"
-              class="stat-card stat-card--link"
-            >
-              <div class="stat-card__num">+5</div>
-              <div class="stat-card__label">Programas de Computadores registrados no INPI</div>
-            </a>
-          </div>
-        </div>
+    <!-- Toast de Notificação Interna (Substitui alert()) -->
+    <div id="xpToast" class="hidden fixed top-4 right-4 bg-[#ffffe1] border-2 border-[#0055ea] rounded shadow-xl px-3.5 py-2.5 z-[10005] text-xs text-gray-900 max-w-xs">
+      <div class="flex items-center gap-2 font-bold text-[#0054e3]">
+        <span>🔔 Notificação do Sistema</span>
       </div>
-    </section>
+      <p id="xpToastText" class="mt-1 text-gray-800"></p>
+    </div>
 
-    <!-- ==================== SKILLS ==================== -->
-    <section class="skills-section">
-      <div class="container">
-        <p class="section-label reveal">Stack</p>
-        <h2 class="section-title reveal">Ferramentas & Tecnologias</h2>
-        <div class="skills__grid">
-          <div class="skill-group reveal reveal-delay-1">
-            <div class="skill-group__title">IA & ML</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">LangChain</span>
-              <span class="skill-tag">LangGraph</span>
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">scikit-learn</span>
-              <span class="skill-tag">HuggingFace</span>
+  </main>
 
-            </div>
-          </div>
-          <div class="skill-group reveal reveal-delay-1">
-            <div class="skill-group__title">Visão Computacional</div>
-            <div class="skill-tags">
-              <span class="skill-tag">OpenCV</span>
-              <span class="skill-tag">YOLO</span>
-              <span class="skill-tag">DeepStream</span>
-              <span class="skill-tag">Anotação de dados</span>
-              <span class="skill-tag">Drone / UAV</span>
-              <span class="skill-tag">Câmeras de Vigilância</span>
-
-
-            </div>
-          </div>
-          <div class="skill-group reveal reveal-delay-2">
-            <div class="skill-group__title">Backend & DB</div>
-            <div class="skill-tags">
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Spring Boot</span>
-              <span class="skill-tag">Redis</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MySQL</span>
-
-            </div>
-          </div>
-          <div class="skill-group reveal reveal-delay-2">
-            <div class="skill-group__title">Frontend</div>
-            <div class="skill-tags">
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">Next.js</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
-            </div>
-          </div>
-          <div class="skill-group reveal reveal-delay-3">
-            <div class="skill-group__title">IoT & Embarcados</div>
-            <div class="skill-tags">
-              <span class="skill-tag">ESP32</span>
-              <span class="skill-tag">Arduino</span>
-              <span class="skill-tag">Raspberry Pi</span>
-              <span class="skill-tag">MQTT</span>
-              <span class="skill-tag">C/C++</span>
-            </div>
-          </div>
-          <div class="skill-group reveal reveal-delay-3">
-            <div class="skill-group__title">DevOps & Ferramentas</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">AWS(básico)</span>
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Jupyter</span>
-              <span class="skill-tag">LaTeX</span>
-            </div>
-          </div>
-        </div>
+  <!-- Menu Iniciar Estilo Windows XP -->
+  <div id="startMenu" class="xp-start-menu hidden">
+    <!-- Cabeçalho do Usuário -->
+    <div class="bg-gradient-to-b from-[#1a67e8] via-[#1356d1] to-[#2371f2] p-2.5 flex items-center gap-3 border-b-2 border-[#f39325]">
+      <div class="w-11 h-11 rounded border-2 border-white bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow">
+        AM
       </div>
-    </section>
-
-    <!-- ==================== EXPERIÊNCIA ==================== -->
-    <section id="experiencia">
-      <div class="container">
-        <p class="section-label reveal">Carreira</p>
-        <h2 class="section-title reveal">Experiência Profissional</h2>
-        <p class="section-desc reveal">
-          Trabalhando em startups de IA e visão computacional, com foco em
-          soluções que geram impacto real.
-        </p>
-
-        <div class="experience__list">
-          <div class="exp-card reveal">
-            <div>
-              <div class="exp-card__company">
-                <a
-                  href="https://lumear.ia.br/"
-                  target="_blank"
-                  rel="noopener"
-                  style="color: inherit"
-                  >LUME · lumear.ia.br</a
-                >
-              </div>
-              <div class="exp-card__title">
-                Software Engineer – AI & Chatbots
-              </div>
-              <p class="exp-card__desc">
-                Desenvolvimento do primeiro SIG (Sistema de Informações
-                Gerenciais) em formato de chat voltado para MEIs. Responsável
-                pelo chatbot de gestão financeira e educacional integrado ao WhatsApp,
-                combinando IA, automação de fluxos e integrações financeiras
-                para simplificar a rotina de empreendedores.
-              </p>
-              <div class="exp-card__tags">
-                <span class="tag">FastAPI</span>
-                <span class="tag">LangChain</span>
-                <span class="tag">LangGraph</span>
-                <span class="tag">Redis</span>
-                <span class="tag">Supabase</span>
-                <span class="tag">WhatsApp API</span>
-              </div>
-            </div>
-            <div>
-              <div class="exp-card__type">● Ativo</div>
-              <div class="exp-card__period">
-                ago 2025 – presente<br />10 meses · Híbrido
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-card reveal reveal-delay-1">
-            <div>
-              <div class="exp-card__company">
-                <a
-                  href="https://www.pr3via.com.br/"
-                  target="_blank"
-                  rel="noopener"
-                  style="color: inherit"
-                  >PR3VIA · pr3via.com.br</a
-                >
-              </div>
-              <div class="exp-card__title">
-                Co-fundadora · Pesquisadora em Visão Computacional
-              </div>
-              <p class="exp-card__desc">
-                Co-fundadora da PR3VIA, startup de inovação em visão
-                computacional incubada na UEMA. Desenvolvimento do MVP voltado
-                para inspeção inteligente com câmeras e drones — pesquisa e
-                implementação de modelos de visão computacional, coleta e
-                anotação de dados, elaboração de mockups e validação de
-                hipóteses de mercado.
-              </p>
-              <div class="exp-card__tags">
-                <span class="tag">Visão Computacional</span>
-                <span class="tag">YOLO</span>
-                <span class="tag">Drones / UAV</span>
-                <span class="skill-tag">Câmeras de Vigilância</span>
-                <span class="tag">P&D</span>
-                <span class="tag">Incubação UEMA</span>
-              </div>
-            </div>
-            <div>
-              <div class="exp-card__type">● Ativo</div>
-              <div class="exp-card__period">
-                mai 2025 – presente<br />1 ano · Híbrido
-              </div>
-            </div>
-          </div>
-
-          <!-- <div class="exp-card reveal reveal-delay-2">
-            <div>
-              <div class="exp-card__company">
-                UEMA – Universidade Estadual do Maranhão
-              </div>
-              <div class="exp-card__title">
-                Estudante de Engenharia de Computação
-              </div>
-              <p class="exp-card__desc">
-                Formação em Engenharia de Computação com ênfase em IA, sistemas
-                embarcados e desenvolvimento de software. Envolvimento em
-                pesquisa aplicada, projetos de extensão e empreendedorismo
-                tecnológico via incubadora universitária.
-              </p>
-              <div class="exp-card__tags">
-                <span class="tag">IA/ML</span>
-                <span class="tag">IoT</span>
-                <span class="tag">Pesquisa</span>
-                <span class="tag">Empreendedorismo</span>
-              </div>
-            </div>
-            <div>
-              <div class="exp-card__type" style="color: var(--color-warning)">
-                ● Em curso
-              </div>
-              <div class="exp-card__period">2018 – 2026<br />São Luís, MA</div>
-            </div>
-          </div> -->
-        </div>
+      <div class="text-white">
+        <div class="font-bold text-sm drop-shadow">Aline Mariana</div>
+        <div class="text-[11px] text-blue-100">Engenheira de Computação · IA & Visão</div>
       </div>
-    </section>
+    </div>
 
-    <!-- ==================== PROJETOS ==================== -->
-    <section class="projects-section" id="projetos">
-      <div class="container--wide">
-        <p class="section-label reveal">Portfólio</p>
-        <h2 class="section-title reveal">Projetos em Destaque</h2>
-        <p class="section-desc reveal">
-          Do chatbot que ajuda empreendedores a drones que enxergam — projetos
-          que unem IA, automação e impacto real.
-        </p>
-
-        <div class="projects__grid">
-          <div class="project-card reveal">
-            <div class="project-card__header">
-              <div class="project-card__icon">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                  />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://lumear.ia.br/"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver projeto LUME"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15,3 21,3 21,9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-              </div>
+    <!-- Corpo em 2 Colunas (Empilha suavemente em telas estreitas) -->
+    <div class="grid grid-cols-1 sm:grid-cols-12 min-h-[265px]">
+      <!-- Coluna Esquerda (Programas / Aplicativos) -->
+      <div class="sm:col-span-7 bg-white p-2 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-[#95bdee]">
+        <div class="space-y-1">
+          <button onclick="openApp('about'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">📝</span>
+            <div>
+              <div class="font-bold text-xs">Sobre Mim.txt</div>
+              <div class="text-[10px] opacity-75">Bloco de Notas</div>
             </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                LUME — Chatbot Financeiro e Educacional para MEIs
-              </h3>
-              <p class="project-card__desc">
-                SIG em formato de chat integrado ao WhatsApp para
-                microempreendedores. Combina IA generativa, automação de fluxos
-                financeiros e integrações de pagamento para simplificar a gestão
-                de negócios.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">FastAPI</span>
-                <span class="project-card__tag">LangGraph</span>
-                <span class="project-card__tag">Redis</span>
-                <span class="tag">WhatsApp API</span>
-                <span class="project-card__tag">Supabase</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal reveal-delay-1">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-purple) l c h / 0.15);
-                  color: var(--color-purple);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://www.pr3via.com.br/"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver PR3VIA"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15,3 21,3 21,9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                PR3VIA — Inspeção Visual com Drones
-              </h3>
-              <p class="project-card__desc">
-                MVP de inspeção inteligente para câmeras e drones. Detecta
-                anomalias em infraestrutura de energia, logística e agro usando
-                modelos de visão computacional de última geração.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">YOLO</span>
-                <span class="project-card__tag">OpenCV</span>
-                <span class="project-card__tag">Python</span>
-                <span class="project-card__tag">Drone/UAV</span>
-                <span class="project-card__tag">Câmeras de Vigilância</span>
-                <span class="project-card__tag">P&D</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card reveal reveal-delay-1">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-success) l c h / 0.15);
-                  color: var(--color-success);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
-                  />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/mwsn-esp32-precision-agriculture-tcc-uema"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Redes de Sensores & IoT com ESP32
-              </h3>
-              <p class="project-card__desc">
-                Projetos de sistemas embarcados com ESP32 e Raspberry Pi,
-                comunicação MQTT, coleta de dados de sensores e integração com
-                backends em Python para monitoramento remoto.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">ESP32</span>
-                <span class="project-card__tag">MQTT</span>
-                <span class="project-card__tag">Python</span>
-                <span class="project-card__tag">Arduino</span>
-                <span class="project-card__tag">Raspberry Pi</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: API REST Spring Boot — imagens-api -->
-          <div class="project-card reveal reveal-delay-2">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-warning) l c h / 0.15);
-                  color: var(--color-warning);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M9 9h6M9 12h6M9 15h4" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/imagens-api"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                API REST de Imagens — Spring Boot
-              </h3>
-              <p class="project-card__desc">
-                API REST construída com Spring Boot (Java 17) para gerenciar
-                recursos relacionados a imagens. Arquitetura limpa com boas
-                práticas de desenvolvimento back-end em Java.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">Java 17</span>
-                <span class="project-card__tag">Spring Boot</span>
-                <span class="project-card__tag">REST API</span>
-                <span class="project-card__tag">Maven</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: PPE Object Detection — PyTorch + Visão Computacional -->
-          <div class="project-card reveal reveal-delay-3">
-            <!-- versão completa do card: -->
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-purple) l c h / 0.15);
-                  color: var(--color-purple);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/ppe-ssd-pytorch"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Detecção de EPIs com SSD — PyTorch
-              </h3>
-              <p class="project-card__desc">
-                Detecção de Equipamentos de Proteção Individual (EPI) em tempo
-                real usando SSD (Single Shot Detector) com PyTorch. Aplicação de
-                visão computacional para segurança do trabalho.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">PyTorch</span>
-                <span class="project-card__tag">SSD</span>
-                <span class="project-card__tag">Object Detection</span>
-                <span class="project-card__tag">Python</span>
-                <span class="project-card__tag">Visão Computacional</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: Braço Robótico ESP32 -->
-          <div class="project-card reveal reveal-delay-1">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-success) l c h / 0.15);
-                  color: var(--color-success);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"
-                  />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/esp32-braco-robotico-web-control"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Braço Robótico com Controle Web — ESP32
-              </h3>
-              <p class="project-card__desc">
-                Controle de braço robótico com 3 servos (Base, Horizontal,
-                Vertical) via ESP32 em modo Access Point. Interface web servida
-                localmente para controle em tempo real via browser, sem
-                necessidade de rede externa.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">ESP32</span>
-                <span class="project-card__tag">Servos</span>
-                <span class="project-card__tag">WebServer</span>
-                <span class="project-card__tag">C</span>
-                <span class="project-card__tag">PlatformIO</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: Avaliação OCR — NLP / Extração de Texto -->
-          <div class="project-card reveal reveal-delay-2">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-blue) l c h / 0.15);
-                  color: var(--color-blue);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                  />
-                  <polyline points="14,2 14,8 20,8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/avaliacao_ocr"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Benchmark de Ferramentas OCR</h3>
-              <p class="project-card__desc">
-                Avaliação comparativa de ferramentas de extração de texto (OCR)
-                em notebooks Jupyter. Análise de performance, precisão e casos
-                de uso de diferentes soluções para processamento de documentos.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">Python</span>
-                <span class="project-card__tag">Jupyter</span>
-                <span class="project-card__tag">OCR</span>
-                <span class="project-card__tag">NLP</span>
-                <span class="project-card__tag">Análise</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: Pesca Hora-Grau ESP32 — Aquicultura IoT -->
-          <div class="project-card reveal reveal-delay-3">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-success) l c h / 0.15);
-                  color: var(--color-success);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M3 12s3-4 9-4 9 4 9 4-3 4-9 4-9-4-9-4z" />
-                  <circle cx="12" cy="12" r="2" />
-                  <path d="M19.5 7.5L21 6M4.5 16.5L3 18" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/pesca-hora-grau-esp32"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Monitoramento de Desova — Aquicultura com ESP32
-              </h3>
-              <p class="project-card__desc">
-                Sistema IoT para monitoramento e controle da desova assistida de
-                peixes. Usa ESP32 com sensores de temperatura e cálculo de
-                Hora-Grau para otimizar o processo reprodutivo em aquicultura.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">ESP32</span>
-                <span class="project-card__tag">Temperatura</span>
-                <span class="project-card__tag">Hora-Grau</span>
-                <span class="project-card__tag">Aquicultura</span>
-                <span class="project-card__tag">C++</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: Web Scraping — Coleção de scrapers -->
-          <div class="project-card reveal reveal-delay-1">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-warning) l c h / 0.15);
-                  color: var(--color-warning);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                  />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/porto_itaqui_web_scraping"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver scrapers no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Coleção de Web Scrapers — Selenium & BeautifulSoup
-              </h3>
-              <p class="project-card__desc">
-                Série de scrapers em Python para coleta automatizada de dados
-                públicos: navios do Porto do Itaqui, odds de casas de apostas
-                (Betano, Betway, Sportingbet) e resultados do Flashscore.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">Python</span>
-                <span class="project-card__tag">Selenium</span>
-                <span class="project-card__tag">BeautifulSoup</span>
-                <span class="project-card__tag">Web Scraping</span>
-                <span class="project-card__tag">Automação</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD: Caixa d'Água Inteligente ESP32 -->
-          <div class="project-card reveal reveal-delay-2">
-            <div class="project-card__header">
-              <div
-                class="project-card__icon"
-                style="
-                  background: oklch(from var(--color-blue) l c h / 0.15);
-                  color: var(--color-blue);
-                "
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M12 2L6 9h3v6h6V9h3L12 2z" />
-                  <rect x="4" y="19" width="16" height="2" rx="1" />
-                </svg>
-              </div>
-              <div class="project-card__links">
-                <a
-                  href="https://github.com/alinembs/tampa_de_caixadagua_inteligente_esp32"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-card__link"
-                  aria-label="Ver no GitHub"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">
-                Caixa d'Água Inteligente — ESP32 + WebServer
-              </h3>
-              <p class="project-card__desc">
-                Sistema embarcado para monitorar nível de água com sensor
-                ultrassônico e controlar bomba via relé. Interface web local
-                servida pelo ESP32 com automação e controle manual via browser.
-              </p>
-              <div class="project-card__tags">
-                <span class="project-card__tag">ESP32</span>
-                <span class="project-card__tag">Ultrassônico</span>
-                <span class="project-card__tag">WebServer</span>
-                <span class="project-card__tag">SPIFFS</span>
-                <span class="project-card__tag">C++</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: var(--space-10)">
-          <a
-            href="https://github.com/alinembs?tab=repositories"
-            target="_blank"
-            rel="noopener"
-            class="btn btn--ghost reveal"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-              />
-            </svg>
-            Ver todos no GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CV GENERATOR ==================== -->
-    <section id="curriculo" class="cv-section">
-      <div class="container">
-        <p class="section-label reveal" style="text-align: center">Currículo</p>
-        <div class="cv-card reveal">
-          <div class="cv-card__icon">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-              />
-              <polyline points="14,2 14,8 20,8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-              <polyline points="10,9 9,9 8,9" />
-            </svg>
-          </div>
-          <h3>Baixar Currículo em PDF</h3>
-          <p>
-            Gera um PDF formatado com meu currículo completo a partir dos dados
-            deste portfólio.
-          </p>
-          <button
-            class="btn btn--primary"
-            id="download-cv-btn"
-            style="margin: 0 auto"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7,10 12,15 17,10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            Gerar e Baixar CV (PDF)
           </button>
-          <p id="cv-status"></p>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== CONTATO ==================== -->
-    <section id="contato">
-      <div class="container">
-        <div class="contact__grid">
-          <div class="contact__info">
-            <p class="section-label reveal">Contato</p>
-            <h2 class="reveal">Vamos conversar<br />sobre IA?</h2>
-            <p class="reveal">
-              Aberta a oportunidades em IA, chatbots, visão computacional e
-              projetos de impacto social. Também aceito colaborações em pesquisa
-              e startups.
-            </p>
-            <div class="contact__links reveal">
-              <a
-                href="https://www.linkedin.com/in/aline-mariana-b83575184/"
-                target="_blank"
-                rel="noopener"
-                class="contact-link"
-              >
-                <span class="contact-link__icon"
-                  ><svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                    /></svg
-                ></span>
-                <span class="contact-link__text">
-                  <span class="contact-link__label">LinkedIn</span>
-                  <span class="contact-link__value"
-                    >aline-mariana-b83575184</span
-                  >
-                </span>
-              </a>
-              <a
-                href="https://github.com/alinembs"
-                target="_blank"
-                rel="noopener"
-                class="contact-link"
-              >
-                <span class="contact-link__icon"
-                  ><svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    /></svg
-                ></span>
-                <span class="contact-link__text">
-                  <span class="contact-link__label">GitHub</span>
-                  <span class="contact-link__value">github.com/alinembs</span>
-                </span>
-              </a>
-              <a
-                href="https://huggingface.co/linembs"
-                target="_blank"
-                rel="noopener"
-                class="contact-link"
-              >
-                <span class="contact-link__icon" style="font-size: 1.1em"
-                  >🤗</span
-                >
-                <span class="contact-link__text">
-                  <span class="contact-link__label">HuggingFace</span>
-                  <span class="contact-link__value"
-                    >huggingface.co/linembs</span
-                  >
-                </span>
-              </a>
-              <a
-                href="https://www.instagram.com/_alinembs/"
-                target="_blank"
-                rel="noopener"
-                class="contact-link"
-              >
-                <span class="contact-link__icon"
-                  ><svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg
-                ></span>
-                <span class="contact-link__text">
-                  <span class="contact-link__label">Instagram</span>
-                  <span class="contact-link__value">@_alinembs</span>
-                </span>
-              </a>
+          <button onclick="openApp('projects'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">📁</span>
+            <div>
+              <div class="font-bold text-xs">Meus Projetos</div>
+              <div class="text-[10px] opacity-75">Windows Explorer</div>
             </div>
-          </div>
+          </button>
 
-          <div class="contact__cta-box reveal reveal-delay-1">
-            <h3>Aberta a oportunidades 🚀</h3>
-            <p>
-              Startups de IA, pesquisa aplicada, consultoria em chatbots ou
-              visão computacional. Vamos criar algo impactante juntos.
-            </p>
-            <a
-              href="https://www.linkedin.com/in/aline-mariana-b83575184/"
-              target="_blank"
-              rel="noopener"
-              class="btn btn--primary"
-              style="margin: 0 auto"
-            >
-              Entrar em contato no LinkedIn
-            </a>
-          </div>
+          <button onclick="openApp('skills'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">⚙️</span>
+            <div>
+              <div class="font-bold text-xs">Habilidades.exe</div>
+              <div class="text-[10px] opacity-75">Propriedades do Sistema</div>
+            </div>
+          </button>
+
+          <button onclick="openApp('cv'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">📄</span>
+            <div>
+              <div class="font-bold text-xs">Currículo.pdf</div>
+              <div class="text-[10px] opacity-75">Experiência, formação e download</div>
+            </div>
+          </button>
+
+          <button onclick="openApp('contact'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">✉️</span>
+            <div>
+              <div class="font-bold text-xs">Contato.msg</div>
+              <div class="text-[10px] opacity-75">LinkedIn, GitHub e HuggingFace</div>
+            </div>
+          </button>
+
+          <button onclick="openApp('recycle'); toggleStartMenu(false)" class="w-full flex items-center gap-2.5 p-1.5 rounded hover:bg-[#2f71cd] hover:text-white text-left transition">
+            <span class="text-lg">🗑️</span>
+            <div>
+              <div class="font-bold text-xs">Lixeira</div>
+              <div class="text-[10px] opacity-75">Arquivos descartados</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-gray-200 text-center">
+          <a href="https://github.com/alinembs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#0054e3] hover:underline">
+            <span>Todos os Programas (GitHub)</span>
+            <span>▶</span>
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer>
-      <div class="container">
-        <div class="footer__inner">
-          <span class="footer__copy"
-            >© 2026 Aline Mariana Barros Silva. Site Feito com 🤖</span
-          >
-          <nav class="footer__links" aria-label="Links rodapé">
-            <a href="#sobre">Sobre</a>
-            <a href="#experiencia">Experiência</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato">Contato</a>
-          </nav>
+      <!-- Coluna Direita (Configurações e Papel de Parede) -->
+      <div class="sm:col-span-5 bg-[#d3e5fa] p-2 text-[#0a246a] flex flex-col justify-between text-xs">
+        <div class="space-y-1.5">
+          <div class="font-bold text-[11px] px-1.5 py-0.5 text-[#1b479e] border-b border-[#abc8ed]">
+            Papel de Parede
+          </div>
+          <button onclick="setWallpaper('wp-bliss')" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white flex items-center gap-1.5">
+            <span>🏞️</span> Colinas 2005
+          </button>
+          <button onclick="setWallpaper('wp-azul')" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white flex items-center gap-1.5">
+            <span>💠</span> Azul Clássico
+          </button>
+          <button onclick="setWallpaper('wp-sunset')" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white flex items-center gap-1.5">
+            <span>🌅</span> Pôr do Sol
+          </button>
+          <button onclick="setWallpaper('wp-matrix')" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white flex items-center gap-1.5">
+            <span>📟</span> Terminal Dark
+          </button>
+        </div>
+
+        <div class="border-t border-[#abc8ed] pt-2 space-y-1">
+          <button onclick="openAllApps(); toggleStartMenu(false)" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white text-[11px]">
+            🪟 Abrir Todas Janelas
+          </button>
+          <button onclick="closeAllApps(); toggleStartMenu(false)" class="w-full text-left px-2 py-1 rounded hover:bg-[#2f71cd] hover:text-white text-[11px]">
+            🧹 Limpar Área de Trabalho
+          </button>
         </div>
       </div>
-    </footer>
+    </div>
 
-    <!-- ==================== SCRIPTS ==================== -->
-    <script>
-      // Theme toggle
-      (function () {
-        const t = document.querySelector("[data-theme-toggle]");
-        const r = document.documentElement;
-        let d =
-          r.getAttribute("data-theme") ||
-          (matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light");
-        r.setAttribute("data-theme", d);
-        function updateIcon() {
-          if (!t) return;
-          t.innerHTML =
-            d === "dark"
-              ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-              : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    <!-- Rodapé do Menu Iniciar (Desligar) -->
+    <div class="bg-gradient-to-b from-[#3d83eb] to-[#1a58c7] px-3 py-2 flex items-center justify-end gap-3 border-t border-[#65a2f7]">
+      <button onclick="triggerShutdown()" class="flex items-center gap-1.5 text-white text-xs font-semibold hover:bg-blue-700/60 px-2.5 py-1 rounded transition cursor-pointer">
+        <span class="w-5 h-5 rounded bg-gradient-to-b from-red-400 to-red-700 border border-white flex items-center justify-center text-[11px] shadow">⏻</span>
+        <span>Desligar o computador</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra de Tarefas Inferior -->
+  <footer class="xp-taskbar">
+    <!-- Botão Iniciar -->
+    <button id="startBtn" onclick="toggleStartMenu()" class="xp-start-btn" title="Clique aqui para começar">
+      <svg viewBox="0 0 24 24" class="w-5 h-5 drop-shadow">
+        <path fill="#f25022" d="M2 3l9-1.3v9.3H2z"/>
+        <path fill="#7fba00" d="M12 1.5L22 0v11H12z"/>
+        <path fill="#00a4ef" d="M2 12h9v9.3L2 20z"/>
+        <path fill="#ffb900" d="M12 12h10v11l-10-1.5z"/>
+      </svg>
+      <span>iniciar</span>
+    </button>
+
+    <!-- Abas das Janelas Abertas -->
+    <div id="taskbarTabs" class="flex-1 flex items-center gap-1.5 px-2 overflow-x-auto h-full">
+      <!-- Preenchido via JavaScript -->
+    </div>
+
+    <!-- Bandeja do Sistema (System Tray) -->
+    <div class="xp-tray">
+      <button onclick="showToast('Conexão Local: 100,0 Mbps (GitHub Online)')" title="Status da Rede" class="cursor-pointer hover:opacity-80">🌐</button>
+      <button onclick="toggleSoundEffect()" id="soundIconBtn" title="Efeitos Sonoros Retrô" class="cursor-pointer hover:opacity-80">🔊</button>
+      <span id="trayClock" class="font-mono text-xs tracking-tight select-none">12:00</span>
+    </div>
+  </footer>
+
+  <!-- Tela Clássica de Desligamento do Windows XP / 2005 -->
+  <div id="shutdownScreen" class="hidden fixed inset-0 bg-black z-[20000] flex flex-col items-center justify-center p-6 text-center">
+    <div id="shutdownStep1" class="text-white space-y-3">
+      <div class="text-2xl sm:text-3xl font-bold tracking-wide text-blue-300">AlineOS 2005</div>
+      <div class="text-sm sm:text-base text-gray-300">Salvando suas configurações...</div>
+    </div>
+    <div id="shutdownStep2" class="hidden space-y-6">
+      <p class="text-2xl sm:text-4xl font-bold tracking-wide" style="color: #ff8c00; font-family: 'Tahoma', sans-serif; text-shadow: 0 0 12px rgba(255,140,0,0.45);">
+        Agora seu computador já pode ser desligado com segurança.
+      </p>
+      <button onclick="restartSystem()" class="px-5 py-2.5 bg-[#1f1f1f] hover:bg-[#333] text-amber-400 border border-amber-500/60 rounded text-sm font-semibold cursor-pointer transition">
+        ↻ Reiniciar Sistema
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // DADOS DO PORTFÓLIO (ALINE MBS)
+    // =========================================================
+    const GH = 'https://github.com/alinembs';
+    const LINKS = {
+      github: GH,
+      linkedin: 'https://www.linkedin.com/in/alinembs/',
+      huggingface: 'https://huggingface.co/linembs',
+      lume: 'https://lumear.ia.br/',
+      pr3via: 'https://www.pr3via.com.br/',
+      inpi: 'https://laca-ufopa.com.br/produtos',
+      cvPdf: 'Aline_Mariana_Barros_Silva_CV.pdf',
+      cvHtml: 'cv.html'
+    };
+
+    const FOLDERS = ['Todos', 'IA & Chatbots', 'Visão Computacional', 'IoT & Embarcados', 'Backend & Dados'];
+    const FOLDER_ICONS = {
+      'Todos': '📂',
+      'IA & Chatbots': '🤖',
+      'Visão Computacional': '👁️',
+      'IoT & Embarcados': '📡',
+      'Backend & Dados': '🗄️'
+    };
+
+    const PROJECTS_DATA = [
+      {
+        id: 'lume',
+        name: 'LUME_Chatbot_MEI.py',
+        folder: 'IA & Chatbots',
+        year: '2025 – hoje',
+        title: 'LUME — Chatbot financeiro e educacional para MEIs',
+        desc: 'Primeiro SIG (Sistema de Informações Gerenciais) em formato de chat para microempreendedores. Chatbot no WhatsApp que combina IA generativa, automação de fluxos e integrações financeiras para simplificar a gestão do negócio e ensinar finanças.',
+        tech: ['FastAPI', 'LangChain', 'LangGraph', 'Redis', 'Supabase', 'WhatsApp API', 'Docker'],
+        links: [{ icon: '🌐', label: 'lumear.ia.br', url: LINKS.lume }]
+      },
+      {
+        id: 'nlp-hf',
+        name: 'BERT_PTBR_TJMA.ipynb',
+        folder: 'IA & Chatbots',
+        year: 'Pesquisa',
+        title: 'Modelos de PLN em português — HuggingFace',
+        desc: 'Fine-tuning de BERT e de modelos de linguagem para processamento de linguagem natural em português, em parceria com o TJMA. Modelos e Spaces publicados no HuggingFace.',
+        tech: ['BERT', 'Transformers', 'PyTorch', 'HuggingFace', 'PLN'],
+        links: [{ icon: '🤗', label: 'huggingface.co/linembs', url: LINKS.huggingface }]
+      },
+      {
+        id: 'laya-jev',
+        name: 'Benchmark_LLM_IoT.py',
+        folder: 'IA & Chatbots',
+        year: '2026',
+        title: 'Laya vs Jev — LLM local vs API no controle de IoT',
+        desc: 'Dois modelos de linguagem decidem em tempo real se um ventilador e uma lâmpada ficam ligados, a partir de sensores de temperatura e presença num ESP32 via MQTT. O Laya rodou na GPU de uma Jetson Nano; o Jev, por API na nuvem. Resultado: Jev acertou 100% das decisões; Laya acertou a lâmpada, mas errou o ventilador em todas as variantes.',
+        tech: ['LLM', 'Jetson Nano', 'MQTT', 'ESP32', 'Python', 'Benchmark'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/benchmark-llm-iot-laya-jev` }]
+      },
+      {
+        id: 'pr3via',
+        name: 'PR3VIA_Inspecao.exe',
+        folder: 'Visão Computacional',
+        year: '2025 – hoje',
+        title: 'PR3VIA — Inspeção inteligente com drones e câmeras',
+        desc: 'Startup incubada na UEMA, da qual sou co-fundadora. MVP de inspeção, monitoramento e detecção de anomalias com câmeras IP e drones para energia, indústria, logística e agro: coleta e anotação de dados, treino de modelos e validação com clientes.',
+        tech: ['YOLO', 'OpenCV', 'Python', 'Drone/UAV', 'Câmera IP', 'P&D'],
+        links: [{ icon: '🌐', label: 'pr3via.com.br', url: LINKS.pr3via }]
+      },
+      {
+        id: 'vision-stability',
+        name: 'Vision_Stability_Lab.py',
+        folder: 'Visão Computacional',
+        year: '2026',
+        title: 'Vision Stability Lab — visão contínua em Jetson',
+        desc: 'Pipeline NVIDIA DeepStream em Jetson Orin NX e Orin Nano que recebe câmera IP (RTSP), drone (RTMP) ou celular (WHIP) via MediaMTX e detecta pessoas com YOLO11. O alvo é rodar por horas: memória em platô, filas estáveis, latência p95 ≤ 300 ms e recuperação automática quando a fonte cai.',
+        tech: ['DeepStream', 'Jetson Orin', 'YOLO11', 'GStreamer', 'MediaMTX', 'Docker'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/Vision_Stability_Lab` }]
+      },
+      {
+        id: 'ppe-ssd',
+        name: 'PPE_SSD_PyTorch.py',
+        folder: 'Visão Computacional',
+        year: 'Projeto',
+        title: 'Detecção de EPIs com SSD',
+        desc: 'Detecção de Equipamentos de Proteção Individual em imagens com SSD (Single Shot Detector) em PyTorch, aplicada à segurança do trabalho.',
+        tech: ['PyTorch', 'SSD', 'Detecção de objetos', 'Python'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/ppe-ssd-pytorch` }]
+      },
+      {
+        id: 'ocr',
+        name: 'Benchmark_OCR.ipynb',
+        folder: 'Visão Computacional',
+        year: '2024',
+        title: 'Benchmark de ferramentas de OCR',
+        desc: 'Avaliação comparativa de ferramentas de extração de texto (OCR) em notebooks Jupyter: precisão, desempenho e casos de uso para processamento de documentos.',
+        tech: ['Python', 'Jupyter', 'OCR', 'Análise'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/avaliacao_ocr` }]
+      },
+      {
+        id: 'tcc-mwsn',
+        name: 'TCC_MWSN_PlantaVision.ino',
+        folder: 'IoT & Embarcados',
+        year: '2026 · TCC',
+        title: 'TCC — Desenvolvimento de um sistema robótico com sensores embarcados para coleta automatizada de dados em agricultura de precisão',
+        desc: 'Trabalho de conclusão de curso na UEMA. Firmware MWSN v2.0 para ESP32 (PlatformIO) que integra sensores de solo, vazão e atuadores, e o Planta Vision App (Flask, Socket.IO, MQTT e PostgreSQL): painel em tempo real, irrigação em modo manual ou automático, gráficos e exportação em CSV.',
+        tech: ['ESP32', 'PlatformIO', 'MQTT', 'Flask', 'Socket.IO', 'PostgreSQL'],
+        links: [
+          { icon: '🐙', label: 'Firmware', url: `${GH}/mwsn-esp32-precision-agriculture-tcc-uema` },
+          { icon: '🐙', label: 'Planta Vision App', url: `${GH}/mwsn-planta-vision-web-precision-agriculture-tcc-uema` }
+        ]
+      },
+      {
+        id: 'sala-iot',
+        name: 'SalaIOT_ESP32.ino',
+        folder: 'IoT & Embarcados',
+        year: '2026',
+        title: 'SalaIOT — monitoramento e controle de uma sala',
+        desc: 'Firmware para ESP32 que mede presença e temperatura, publica os dados via MQTT e permite ligar ou desligar um LED e um relé pelo broker.',
+        tech: ['ESP32', 'MQTT', 'Sensores', 'Relé', 'C++'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/SalaIOT-ESP32` }]
+      },
+      {
+        id: 'robotica',
+        name: 'Robotica_ESP32',
+        folder: 'IoT & Embarcados',
+        year: 'Projetos',
+        title: 'Robótica com ESP32 — braço, carrinho e autônomos',
+        desc: 'Braço robótico de 3 servos e carrinho com motores DC controlados por interface web servida pelo próprio ESP32 (Access Point), robô seguidor de linha com sensores infravermelhos e robô que desvia de obstáculos com sensor ultrassônico.',
+        tech: ['ESP32', 'Servos', 'Motores DC', 'WebServer', 'PlatformIO'],
+        links: [
+          { icon: '🦾', label: 'Braço robótico', url: `${GH}/esp32-braco-robotico-web-control` },
+          { icon: '🚗', label: 'Carrinho Wi-Fi', url: `${GH}/esp32-wifi-dc-motor-car-web-controller` },
+          { icon: '〰️', label: 'Seguidor de linha', url: `${GH}/esp32-line-follower` },
+          { icon: '🧱', label: 'Desvio de obstáculos', url: `${GH}/esp32-obstacle-avoidance-ultrasonic-dcmotors` }
+        ]
+      },
+      {
+        id: 'agua',
+        name: 'Agua_Inteligente_ESP32',
+        folder: 'IoT & Embarcados',
+        year: 'Projetos',
+        title: "Água inteligente — caixa d'água, vazão e registro em SD",
+        desc: "Caixa d'água com sensor ultrassônico e controle de bomba por relé, medição de vazão (L/min) e volume acumulado com interface web no próprio ESP32 e registro periódico em CSV no cartão SD.",
+        tech: ['ESP32', 'Ultrassônico', 'Sensor de fluxo', 'SPIFFS', 'Cartão SD'],
+        links: [
+          { icon: '🐙', label: "Caixa d'água", url: `${GH}/tampa_de_caixadagua_inteligente_esp32` },
+          { icon: '🐙', label: 'Vazão web', url: `${GH}/controle-vazao-esp32-webserver-spiffs` },
+          { icon: '🐙', label: 'Vazão + SD', url: `${GH}/vazao_sd_card_esp32` }
+        ]
+      },
+      {
+        id: 'desova',
+        name: 'Desova_HoraGrau_ESP32.ino',
+        folder: 'IoT & Embarcados',
+        year: '2025',
+        title: 'Desova assistida de peixes — Hora-Grau',
+        desc: 'Monitoramento e controle da desova assistida em aquicultura com ESP32, sensores de temperatura e cálculo de Hora-Grau.',
+        tech: ['ESP32', 'Temperatura', 'Hora-Grau', 'Aquicultura', 'C++'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/pesca-hora-grau-esp32` }]
+      },
+      {
+        id: 'financas',
+        name: 'LupaFinancas_PWA.tsx',
+        folder: 'Backend & Dados',
+        year: '2026',
+        title: 'Lupa Finanças — PWA offline de controle financeiro',
+        desc: 'PWA 100% offline para controle financeiro pessoal com estilo Neobrutalism, armazenamento local (IndexedDB via Dexie), validação Zod, cálculo de faturas de cartão por fechamento e vencimento em centavos inteiros e 230 testes (Vitest).',
+        tech: ['React 19', 'TypeScript', 'Vite', 'IndexedDB', 'Zod', 'Workbox', 'Vitest'],
+        links: [
+          { icon: '🐙', label: 'Código no GitHub', url: `${GH}/financial-dashboard` }
+        ]
+      },
+      {
+        id: 'imagens-api',
+        name: 'Imagens_API.java',
+        folder: 'Backend & Dados',
+        year: 'Projeto',
+        title: 'API REST de imagens — Spring Boot',
+        desc: 'API REST em Spring Boot (Java 17) para gerenciar recursos de imagens, com arquitetura em camadas e boas práticas de back-end em Java.',
+        tech: ['Java 17', 'Spring Boot', 'REST API', 'Maven'],
+        links: [{ icon: '🐙', label: 'Código no GitHub', url: `${GH}/imagens-api` }]
+      },
+      {
+        id: 'scrapers',
+        name: 'Web_Scrapers',
+        folder: 'Backend & Dados',
+        year: 'Projetos',
+        title: 'Coleção de web scrapers — Selenium & BeautifulSoup',
+        desc: 'Scrapers em Python para coleta automatizada de dados públicos: navios do Porto do Itaqui, resultados do Flashscore, odds esportivas e dados da SteamDB.',
+        tech: ['Python', 'Selenium', 'BeautifulSoup', 'Automação'],
+        links: [
+          { icon: '🚢', label: 'Porto do Itaqui', url: `${GH}/porto_itaqui_web_scraping` },
+          { icon: '⚽', label: 'Flashscore', url: `${GH}/flash_score_web_scraping` },
+          { icon: '🎮', label: 'SteamDB', url: `${GH}/steam_db_web_scraping` }
+        ]
+      }
+    ];
+
+    const STACK_DATA = [
+      { group: 'IA & LLMs', items: ['Python', 'LangChain', 'LangGraph', 'HuggingFace', 'BERT / Transformers', 'PyTorch', 'TensorFlow', 'scikit-learn'] },
+      { group: 'Visão Computacional', items: ['OpenCV', 'YOLO / YOLO11', 'SSD', 'NVIDIA DeepStream', 'GStreamer', 'Anotação de dados'] },
+      { group: 'Backend & Dados', items: ['FastAPI', 'Flask', 'Spring Boot (Java)', 'Redis', 'Supabase', 'PostgreSQL', 'MySQL', 'MQTT'] },
+      { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'] },
+      { group: 'IoT & Embarcados', items: ['ESP32', 'Arduino', 'Raspberry Pi', 'PlatformIO', 'C / C++'] },
+      { group: 'DevOps & Ferramentas', items: ['Docker', 'Git', 'Linux / Ubuntu', 'Jupyter', 'LaTeX', 'AWS (básico)'] }
+    ];
+
+    const HARDWARE_DATA = [
+      { group: '🧠 IA na borda', items: ['NVIDIA Jetson Orin NX', 'NVIDIA Jetson Orin Nano', 'NVIDIA Jetson Nano'] },
+      { group: '🔌 Microcontroladores', items: ['ESP32', 'Arduino Uno / Nano', 'Raspberry Pi'] },
+      { group: '🎥 Captura de vídeo', items: ['Câmeras IP (RTSP)', 'Drones (RTMP)', 'Celular Android (WHIP)'] },
+      { group: '🌡️ Sensores e atuadores', items: ['Ultrassônico HC-SR04', 'Fluxo de água', 'Umidade do solo', 'Temperatura e presença', 'Servos, motores DC e relés'] }
+    ];
+
+    const LANGUAGES_DATA = [
+      { name: 'Português', level: 'Nativo' },
+      { name: 'Inglês', level: 'Intermediário' },
+      { name: 'Espanhol', level: 'Básico' }
+    ];
+
+    const RECYCLE_ITEMS = [
+      {
+        name: 'TCC_versao_final_FINAL_agora_vai_v7.docx',
+        size: '8,4 MB',
+        date: '18/07/2026 03:47',
+        note: 'Substituído pela versão aprovada. O diploma está em outra pasta. 🎓'
+      },
+      {
+        name: 'modelo_yolo_acc_99.pt',
+        size: '22 MB',
+        date: '02/03/2026 22:10',
+        note: '99% de acurácia… no conjunto de treino. Overfitting detectado e descartado.'
+      },
+      {
+        name: 'esp32_ligado_no_5V.log',
+        size: '1 KB',
+        date: '11/09/2024 15:32',
+        note: 'Cheiro de queimado registrado. Lição aprendida: o ESP32 trabalha em 3,3 V.'
+      },
+      {
+        name: 'console_log_chegou_aqui.js',
+        size: '4 KB',
+        date: '09/11/2025 11:05',
+        note: '47 ocorrências de console.log("chegou aqui") removidas antes do deploy.'
+      },
+      {
+        name: 'Clippy_Assistente_Portfólio.exe',
+        size: '512 KB',
+        date: '01/04/2005 09:00',
+        note: '“Parece que você está procurando uma engenheira de IA e visão computacional. Deseja abrir o Currículo.pdf?”'
+      }
+    ];
+
+    // =========================================================
+    // GERENCIAMENTO DE JANELAS & ESTADO DO SISTEMA
+    // =========================================================
+    let zIndexCounter = 100;
+    let activeWindowId = null;
+    let soundEnabled = true;
+    let selectedProject = PROJECTS_DATA[0];
+    let currentFolderFilter = 'Todos';
+
+    const APP_CONFIGS = {
+      about: {
+        id: 'about',
+        title: 'Sobre Mim.txt - Bloco de Notas',
+        shortTitle: 'Sobre Mim.txt',
+        icon: '📝',
+        width: 540,
+        height: 410,
+        left: 115,
+        top: 28
+      },
+      projects: {
+        id: 'projects',
+        title: 'Meus Projetos - Windows Explorer',
+        shortTitle: 'Meus Projetos',
+        icon: '📁',
+        width: 760,
+        height: 480,
+        left: 145,
+        top: 52
+      },
+      skills: {
+        id: 'skills',
+        title: 'Propriedades do Sistema - Habilidades.exe',
+        shortTitle: 'Habilidades.exe',
+        icon: '⚙️',
+        width: 520,
+        height: 480,
+        left: 190,
+        top: 40
+      },
+      cv: {
+        id: 'cv',
+        title: 'Currículo.pdf - Adobe Reader',
+        shortTitle: 'Currículo.pdf',
+        icon: '📄',
+        width: 660,
+        height: 480,
+        left: 160,
+        top: 30
+      },
+      contact: {
+        id: 'contact',
+        title: 'Contato.msg - Outlook Express',
+        shortTitle: 'Contato.msg',
+        icon: '✉️',
+        width: 500,
+        height: 430,
+        left: 220,
+        top: 64
+      },
+      recycle: {
+        id: 'recycle',
+        title: 'Lixeira',
+        shortTitle: 'Lixeira',
+        icon: '🗑️',
+        width: 500,
+        height: 360,
+        left: 170,
+        top: 85
+      }
+    };
+
+    const openWindows = {}; // { id: { minimized: bool, maximized: bool, prevRect: {} } }
+
+    // Som retrô sutil via Web Audio API (sem dependências externas)
+    function playRetroBeep(freq = 520, duration = 0.05) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.04, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {
+        // Ignora bloqueio de áudio antes de interação
+      }
+    }
+
+    function toggleSoundEffect() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIconBtn').textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? 'Sons do sistema ativados.' : 'Sons do sistema silenciados.');
+    }
+
+    // =========================================================
+    // CONTEÚDO HTML DE CADA APLICATIVO
+    // =========================================================
+    function chip(t, cls = 'bg-blue-100 text-blue-900') {
+      return `<span class="px-2 py-0.5 ${cls} rounded text-[11px] font-medium">${t}</span>`;
+    }
+
+    function getAppContentHTML(appId) {
+      switch (appId) {
+        case 'about':
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8]">
+              <!-- Barra de Menu estilo Notepad -->
+              <div class="flex items-center gap-3 px-2 py-1 text-xs border-b border-gray-300 bg-[#ece9d8]">
+                <span class="hover:bg-[#316ac5] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="copyText(LINKS.linkedin, 'Link do LinkedIn copiado!')">Arquivo</span>
+                <span class="hover:bg-[#316ac5] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="openApp('cv')">Currículo</span>
+                <span class="hover:bg-[#316ac5] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="openApp('projects')">Projetos</span>
+                <span class="hover:bg-[#316ac5] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="openApp('contact')">Contato</span>
+              </div>
+              <!-- Área de Texto do Bloco de Notas -->
+              <div class="flex-1 p-1.5 overflow-hidden flex flex-col">
+                <div class="xp-inset flex-1 p-3 sm:p-4 overflow-y-auto selectable font-mono text-xs sm:text-[13px] leading-relaxed text-gray-900 bg-white">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-3 pb-3 mb-3 border-b border-dashed border-gray-300">
+                    <div class="w-14 h-14 rounded-lg bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-xl shadow shrink-0">
+                      AM
+                    </div>
+                    <div>
+                      <div class="font-bold text-base text-[#003399]">ALINE MARIANA BARROS SILVA</div>
+                      <div class="text-gray-600">Engenheira de Computação · Software Engineer em IA & Chatbots · Visão Computacional</div>
+                      <div class="mt-1 flex flex-wrap gap-x-2 gap-y-1">
+                        <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900 font-semibold">LinkedIn</a>
+                        <span>•</span>
+                        <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900 font-semibold">GitHub</a>
+                        <span>•</span>
+                        <a href="${LINKS.huggingface}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900 font-semibold">HuggingFace</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="mb-3">
+                    <strong>========================================</strong><br/>
+                    <strong>1. SOBRE MIM</strong><br/>
+                    <strong>========================================</strong><br/>
+                    Sou <strong>Engenheira de Computação</strong> formada pela UEMA (jul/2026), de São Luís (MA). Trabalho onde IA generativa, visão computacional e sistemas embarcados se encontram: do agente conversacional que atende pelo WhatsApp ao pipeline de vídeo que roda num Jetson.
+                  </p>
+
+                  <p class="mb-3">
+                    <strong>2. AGORA</strong><br/>
+                    • <a href="${LINKS.lume}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">LUME</a>: Software Engineer, AI & Chatbots (ago/2025 – hoje). Chatbot de gestão financeira e educacional para MEIs no WhatsApp.<br/>
+                    • <a href="${LINKS.pr3via}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">PR3VIA</a>: co-fundadora e pesquisadora em visão computacional (mai/2025 – hoje). Inspeção inteligente com drones e câmeras.
+                  </p>
+
+                  <p class="mb-3">
+                    <strong>3. FOCO TÉCNICO</strong><br/>
+                    • Agentes e chatbots: LangChain, LangGraph, FastAPI, Redis, Supabase<br/>
+                    • Visão: YOLO, OpenCV, NVIDIA DeepStream em Jetson Orin<br/>
+                    • IoT: ESP32, MQTT, PlatformIO, Raspberry Pi<br/>
+                    • Também: Spring Boot, React / Next.js, PostgreSQL, Docker
+                  </p>
+
+                  <p class="mb-3">
+                    <strong>4. DESTAQUES</strong><br/>
+                    • <a href="${LINKS.inpi}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">+5 programas de computador registrados no INPI</a><br/>
+                    • TCC: "Desenvolvimento de um sistema robótico com sensores embarcados para coleta automatizada de dados em agricultura de precisão"<br/>
+                    • PLN em português com BERT, em parceria com o TJMA
+                  </p>
+
+                  <p class="mb-3">
+                    <strong>5. O QUE BUSCO</strong><br/>
+                    Desafios que unam IA, automação e inovação tecnológica, em startups, pesquisa aplicada ou projetos de impacto social.
+                  </p>
+
+                  <div class="mt-4 pt-2 border-t border-gray-200 flex flex-wrap gap-2">
+                    <button onclick="openApp('projects')" class="xp-outset-btn">📁 Ver Projetos</button>
+                    <button onclick="openApp('cv')" class="xp-outset-btn">📄 Ver Currículo</button>
+                    <button onclick="openApp('contact')" class="xp-outset-btn">✉️ Contato</button>
+                  </div>
+                </div>
+              </div>
+              <div class="px-3 py-0.5 text-[11px] text-gray-600 border-t border-gray-300 flex justify-between">
+                <span>Ln 1, Col 1</span>
+                <span>UTF-8 | São Luís, MA</span>
+              </div>
+            </div>
+          `;
+
+        case 'projects': {
+          const filteredProjects = currentFolderFilter === 'Todos'
+            ? PROJECTS_DATA
+            : PROJECTS_DATA.filter(p => p.folder === currentFolderFilter);
+          const countIn = f => f === 'Todos' ? PROJECTS_DATA.length : PROJECTS_DATA.filter(p => p.folder === f).length;
+
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8]">
+              <!-- Barra de Ferramentas Explorer -->
+              <div class="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-gray-300 bg-[#ece9d8]">
+                <button onclick="setFolderFilter('Todos')" class="xp-outset-btn !px-2.5 !py-1.5 text-xs">⬅️ Todos</button>
+                <div class="flex-1 min-w-0 flex items-center bg-white border border-gray-400 px-2 py-1 text-xs text-gray-700 rounded-sm overflow-hidden">
+                  <span class="mr-1.5">📁</span>
+                  <span class="truncate">C:\\Users\\AlineMariana\\Meus Projetos\\${currentFolderFilter}</span>
+                </div>
+              </div>
+
+              <!-- Barra Superior Compacta de Pastas para Mobile (< 768px) -->
+              <div class="flex md:hidden items-center gap-1.5 px-2.5 py-2 bg-gradient-to-r from-[#7ba2e7] to-[#6375d6] overflow-x-auto shrink-0">
+                ${FOLDERS.map(f => `
+                  <button onclick="setFolderFilter('${f}')" class="px-2.5 py-1 rounded text-xs whitespace-nowrap transition ${currentFolderFilter === f ? 'bg-white text-[#003399] font-bold shadow-sm' : 'bg-blue-900/35 text-white hover:bg-blue-900/50'}">
+                    ${FOLDER_ICONS[f]} ${f}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Corpo Principal Explorer (Sidebar + Detalhes + Lista) -->
+              <div class="flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+
+                <!-- Painel Esquerdo Azul Clássico XP (Desktop & Tablet) -->
+                <div class="hidden md:flex md:col-span-4 bg-gradient-to-b from-[#7ba2e7] to-[#6375d6] p-2.5 flex-col gap-2.5 overflow-y-auto">
+                  <div class="bg-white rounded-t overflow-hidden shadow-sm">
+                    <div class="bg-gradient-to-r from-[#215dc6] to-[#2968d8] text-white font-bold text-xs px-2.5 py-1">
+                      Pastas de Projetos
+                    </div>
+                    <div class="p-2 space-y-1 text-xs text-[#215dc6]">
+                      ${FOLDERS.map(f => `
+                        <button onclick="setFolderFilter('${f}')" class="w-full text-left px-1.5 py-1 rounded hover:underline flex items-center gap-1.5 ${currentFolderFilter === f ? 'font-bold bg-blue-50' : ''}">
+                          <span>${FOLDER_ICONS[f]}</span> <span class="flex-1">${f}</span> <span class="text-gray-400">${countIn(f)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-t overflow-hidden shadow-sm">
+                    <div class="bg-gradient-to-r from-[#215dc6] to-[#2968d8] text-white font-bold text-xs px-2.5 py-1">
+                      Outros Locais
+                    </div>
+                    <div class="p-2 space-y-1 text-xs text-[#215dc6]">
+                      <a href="${GH}?tab=repositories" target="_blank" rel="noopener noreferrer" class="block px-1.5 py-1 hover:underline">🐙 Todos os repositórios</a>
+                      <a href="${LINKS.huggingface}" target="_blank" rel="noopener noreferrer" class="block px-1.5 py-1 hover:underline">🤗 HuggingFace</a>
+                      <button onclick="openApp('cv')" class="w-full text-left px-1.5 py-1 hover:underline">📄 Currículo.pdf</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Área Direita: Detalhes + Arquivos -->
+                <div id="projectsPane" class="col-span-1 md:col-span-8 bg-white p-3 overflow-y-auto">
+                  <!-- Detalhes do item selecionado -->
+                  <div class="p-3 rounded bg-[#f5f4ea] border border-[#aca899] selectable">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-bold text-sm text-[#003399]">${selectedProject.title}</h4>
+                      <span class="text-[11px] px-2 py-0.5 bg-white border border-gray-300 rounded whitespace-nowrap">${FOLDER_ICONS[selectedProject.folder]} ${selectedProject.year}</span>
+                    </div>
+                    <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${selectedProject.desc}</p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      ${selectedProject.tech.map(t => chip(t)).join('')}
+                    </div>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      ${selectedProject.links.map(l => `
+                        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn font-semibold">${l.icon} ${l.label}</a>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mt-4 mb-2 pb-1 border-b border-gray-200">
+                    Arquivos em "${currentFolderFilter}" (${filteredProjects.length})
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${filteredProjects.map(proj => `
+                      <div onclick="selectProjectItem('${proj.id}')"
+                           class="p-2.5 rounded border cursor-pointer transition flex items-start gap-2.5 ${selectedProject.id === proj.id ? 'bg-[#316ac5] text-white border-[#1d4ed8]' : 'bg-gray-50 hover:bg-blue-50 border-gray-200 text-gray-900'}">
+                        <span class="text-2xl shrink-0">${FOLDER_ICONS[proj.folder]}</span>
+                        <div class="min-w-0">
+                          <div class="font-bold text-xs truncate">${proj.name}</div>
+                          <div class="text-[11px] opacity-85 truncate">${proj.title}</div>
+                          <div class="text-[10px] mt-1 opacity-75">${proj.folder} · ${proj.year}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          `;
         }
-        updateIcon();
-        t &&
-          t.addEventListener("click", () => {
-            d = d === "dark" ? "light" : "dark";
-            r.setAttribute("data-theme", d);
-            updateIcon();
-          });
-      })();
 
-      // Mobile menu
-      const ham = document.getElementById("hamburger-btn");
-      const mMenu = document.getElementById("mobile-menu");
-      const mClose = document.getElementById("menu-close");
-      ham && ham.addEventListener("click", () => mMenu.classList.add("open"));
-      mClose &&
-        mClose.addEventListener("click", () => mMenu.classList.remove("open"));
-      document
-        .querySelectorAll(".mobile-nav-link")
-        .forEach((l) =>
-          l.addEventListener("click", () => mMenu.classList.remove("open")),
-        );
+        case 'skills':
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8] p-3 overflow-y-auto">
+              <!-- Abas Estilo Propriedades do Sistema -->
+              <div class="flex gap-1 border-b border-gray-400 px-1">
+                <button onclick="switchSkillTab('geral')" id="tab-skill-geral" class="px-3 py-1 text-xs font-bold bg-white border-t border-l border-r border-gray-400 rounded-t -mb-px">
+                  Geral & Stack
+                </button>
+                <button onclick="switchSkillTab('hardware')" id="tab-skill-hardware" class="px-3 py-1 text-xs bg-[#dcd8c8] border-t border-l border-r border-gray-400 rounded-t text-gray-700">
+                  Hardware & Idiomas
+                </button>
+              </div>
 
-      // Scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              observer.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
+              <div class="bg-white border border-gray-400 p-3.5 flex-1 overflow-y-auto">
+                <!-- Aba 1: Stack -->
+                <div id="panel-skill-geral" class="space-y-3.5 selectable">
+                  <div class="flex items-center gap-3 pb-2 border-b border-gray-200">
+                    <div class="text-3xl">🖥️</div>
+                    <div class="text-xs">
+                      <div class="font-bold text-sm text-[#003399]">AlineOS Engineering Edition 2026</div>
+                      <div class="text-gray-600">Registrado para: <strong>Aline Mariana</strong>, Engenheira de Computação (UEMA, 2026)</div>
+                    </div>
+                  </div>
 
-      // CV Generator using jsPDF
-      document
-        .getElementById("download-cv-btn")
-        .addEventListener("click", function () {
-          const btn = this;
-          const status = document.getElementById("cv-status");
-          btn.disabled = true;
-          btn.textContent = "Gerando PDF...";
-          status.textContent = "Preparando currículo...";
+                  ${STACK_DATA.map(cat => `
+                    <div>
+                      <div class="font-bold text-xs text-gray-800 mb-1.5">${cat.group}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${cat.items.map(i => chip(i)).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
 
-          setTimeout(() => {
-            try {
-              const { jsPDF } = window.jspdf;
-              const doc = new jsPDF({ unit: "pt", format: "a4" });
-              const W = doc.internal.pageSize.getWidth();
-              const H = doc.internal.pageSize.getHeight();
-              const M = 50; // margin
-              let y = M;
+                <!-- Aba 2: Hardware & Idiomas (estilo Gerenciador de Dispositivos) -->
+                <div id="panel-skill-hardware" class="hidden space-y-3 text-xs selectable">
+                  <div class="font-bold text-[#003399]">Gerenciador de Dispositivos: hardware com que já trabalhei</div>
+                  ${HARDWARE_DATA.map(cat => `
+                    <div class="p-2.5 bg-[#f5f4ea] border border-gray-300 rounded">
+                      <div class="font-bold text-gray-800 mb-1">${cat.group}</div>
+                      <ul class="pl-1 space-y-0.5 text-gray-700">
+                        ${cat.items.map(i => `<li>✅ ${i}</li>`).join('')}
+                      </ul>
+                    </div>
+                  `).join('')}
+                  <div class="p-2.5 bg-[#f5f4ea] border border-gray-300 rounded">
+                    <div class="font-bold text-gray-800 mb-1">🌎 Idiomas</div>
+                    <ul class="pl-1 space-y-0.5 text-gray-700">
+                      ${LANGUAGES_DATA.map(l => `<li><strong>${l.name}</strong>: ${l.level}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
 
-              // --- Helper functions ---
-              const line = (x1, y1, x2, y2, color) => {
-                doc.setDrawColor(...color);
-                doc.line(x1, y1, x2, y2);
-              };
-              const text = (t, x, yy, opts) => doc.text(t, x, yy, opts);
-              const checkPage = (needed) => {
-                if (y + needed > H - M) {
-                  doc.addPage();
-                  y = M;
-                }
-              };
+              <div class="flex justify-end gap-2 pt-2.5">
+                <button onclick="closeWindow('skills')" class="xp-outset-btn font-semibold px-5">OK</button>
+                <button onclick="closeWindow('skills')" class="xp-outset-btn">Cancelar</button>
+              </div>
+            </div>
+          `;
 
-              // --- Background & header bar ---
-              doc.setFillColor(15, 54, 56); // dark teal
-              doc.rect(0, 0, W, 130, "F");
+        case 'cv':
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8]">
+              <!-- Barra de ferramentas estilo leitor de PDF -->
+              <div class="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-gray-300">
+                <a href="${LINKS.cvPdf}" download class="xp-outset-btn font-bold">💾 Baixar PDF</a>
+                <a href="${LINKS.cvHtml}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn">🖨️ Versão para impressão</a>
+                <span class="ml-auto text-[11px] text-gray-600">Atualizado em nov/2026</span>
+              </div>
+              <div class="flex-1 overflow-y-auto bg-[#7f7f7f] p-2 sm:p-4">
+                <div class="bg-white max-w-[620px] mx-auto shadow-lg p-4 sm:p-6 text-xs text-gray-800 leading-relaxed selectable">
+                  <div class="border-b-2 border-[#0f3638] pb-2 mb-3">
+                    <div class="text-lg font-bold text-[#0f3638]">Aline Mariana Barros Silva</div>
+                    <div class="text-[#01696f] font-semibold">Engenheira de Computação · Software Engineer, IA & Chatbots · Visão Computacional</div>
+                    <div class="text-gray-500 text-[11px]">São Luís, MA · linkedin.com/in/alinembs · github.com/alinembs</div>
+                  </div>
 
-              // Name
-              doc.setTextColor(255, 255, 255);
-              doc.setFontSize(28);
-              doc.setFont("helvetica", "bold");
-              text("Aline Mariana Barros Silva", M, 52);
+                  <div class="font-bold text-[#01696f] uppercase tracking-wide text-[11px] mb-1">Experiência</div>
+                  <div class="mb-2">
+                    <div class="flex flex-wrap justify-between gap-x-2"><strong>Software Engineer, AI & Chatbots · LUME</strong><span class="text-[#01696f]">ago 2025 – presente</span></div>
+                    <div>Chatbot de gestão financeira e educacional para MEIs no WhatsApp, o primeiro SIG em formato de chat. FastAPI, LangChain, LangGraph, Redis, Supabase, Docker.</div>
+                  </div>
+                  <div class="mb-3">
+                    <div class="flex flex-wrap justify-between gap-x-2"><strong>Co-fundadora · Pesquisadora em Visão Computacional · PR3VIA</strong><span class="text-[#01696f]">mai 2025 – presente</span></div>
+                    <div>Startup incubada na UEMA. MVP de inspeção inteligente com câmeras IP e drones: dados, modelos de detecção e validação com clientes.</div>
+                  </div>
 
-              // Title
-              doc.setFontSize(12);
-              doc.setFont("helvetica", "normal");
-              doc.setTextColor(160, 220, 220);
-              text(
-                "Software Engineer · AI & Chatbots · Visão Computacional",
-                M,
-                72,
-              );
+                  <div class="font-bold text-[#01696f] uppercase tracking-wide text-[11px] mb-1">Formação</div>
+                  <div class="mb-3">
+                    <div class="flex flex-wrap justify-between gap-x-2"><strong>Bacharelado em Engenharia de Computação · UEMA</strong><span class="text-[#01696f]">2018 – 2026</span></div>
+                    <div>Concluído em jul/2026. TCC: "Desenvolvimento de um sistema robótico com sensores embarcados para coleta automatizada de dados em agricultura de precisão".</div>
+                  </div>
 
-              // Contact line
-              doc.setFontSize(9);
-              doc.setTextColor(200, 235, 235);
-              text(
-                "github.com/alinembs  ·  linkedin.com/in/aline-mariana-b83575184  ·  huggingface.co/linembs",
-                M,
-                92,
-              );
-              text("São Luís, Maranhão, BR", M, 108);
+                  <div class="font-bold text-[#01696f] uppercase tracking-wide text-[11px] mb-1">Destaques</div>
+                  <ul class="list-disc pl-5 mb-3">
+                    <li>+5 programas de computador registrados no INPI</li>
+                    <li>Visão contínua com NVIDIA DeepStream em Jetson Orin (Vision Stability Lab)</li>
+                    <li>PLN em português com BERT, em parceria com o TJMA</li>
+                  </ul>
 
-              y = 148;
+                  <div class="text-center pt-2 border-t border-gray-200">
+                    <a href="${LINKS.cvPdf}" download class="xp-outset-btn font-bold inline-block">💾 Baixar o currículo completo (PDF)</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
 
-              // --- Section helper ---
-              const section = (title) => {
-                checkPage(30);
-                doc.setFontSize(10);
-                doc.setFont("helvetica", "bold");
-                doc.setTextColor(1, 105, 111);
-                text(title.toUpperCase(), M, y);
-                doc.setDrawColor(1, 105, 111);
-                doc.setLineWidth(0.8);
-                doc.line(M, y + 3, W - M, y + 3);
-                y += 18;
-                doc.setTextColor(40, 37, 29);
-              };
+        case 'contact':
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8]">
+              <!-- Cabeçalho Estilo MSN / Outlook Express -->
+              <div class="bg-gradient-to-r from-[#d8e7fa] via-[#eef5fd] to-[#d8e7fa] p-2.5 border-b border-[#9ebae5] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 shrink-0 rounded bg-green-500/20 border border-green-600 flex items-center justify-center text-lg">
+                    🟢
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs text-[#003399]">Aline Mariana (Disponível)</div>
+                    <div class="text-[11px] text-gray-600 italic">"Aberta a oportunidades em IA, chatbots, visão computacional e IoT"</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-100 text-green-800 border border-green-400 shrink-0">ONLINE</span>
+              </div>
 
-              const para = (t, indent) => {
-                doc.setFontSize(9);
-                doc.setFont("helvetica", "normal");
-                doc.setTextColor(80, 78, 72);
-                const lines = doc.splitTextToSize(t, W - M * 2 - (indent || 0));
-                checkPage(lines.length * 13 + 6);
-                text(lines, M + (indent || 0), y);
-                y += lines.length * 13 + 6;
-              };
+              <!-- Links Rápidos -->
+              <div class="p-2.5 bg-[#f7f6ef] border-b border-gray-300 flex flex-wrap gap-1.5 text-xs">
+                <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn !px-2.5 !py-1 inline-block font-semibold">💼 LinkedIn</a>
+                <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn !px-2.5 !py-1 inline-block">🐙 GitHub</a>
+                <a href="${LINKS.huggingface}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn !px-2.5 !py-1 inline-block">🤗 HuggingFace</a>
+                <a href="${LINKS.lume}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn !px-2.5 !py-1 inline-block">💬 LUME</a>
+                <a href="${LINKS.pr3via}" target="_blank" rel="noopener noreferrer" class="xp-outset-btn !px-2.5 !py-1 inline-block">👁️ PR3VIA</a>
+              </div>
 
-              const job = (company, role, period, desc, tags) => {
-                checkPage(60);
-                doc.setFontSize(10);
-                doc.setFont("helvetica", "bold");
-                doc.setTextColor(40, 37, 29);
-                text(role, M, y);
-                doc.setFontSize(9);
-                doc.setFont("helvetica", "normal");
-                doc.setTextColor(1, 105, 111);
-                const pW = doc.getTextWidth(period);
-                text(period, W - M - pW, y);
-                y += 14;
-                doc.setFontSize(9);
-                doc.setFont("helvetica", "italic");
-                doc.setTextColor(100, 98, 94);
-                text(company, M, y);
-                y += 14;
-                para(desc, 0);
-                if (tags) {
-                  doc.setFontSize(8);
-                  doc.setFont("helvetica", "normal");
-                  doc.setTextColor(1, 105, 111);
-                  text("Stack: " + tags, M, y);
-                  y += 14;
-                }
-                y += 4;
-              };
+              <!-- Rascunho de Mensagem (copiada e enviada pelo LinkedIn) -->
+              <form onsubmit="handleContactSubmit(event)" class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto text-xs">
+                <div class="flex items-center gap-2">
+                  <label class="w-16 font-semibold text-gray-700">Para:</label>
+                  <input type="text" readonly value="Aline Mariana <LinkedIn>" class="flex-1 min-w-0 xp-inset px-2 py-1 text-gray-600 bg-gray-100" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="contactName" class="w-16 font-semibold text-gray-700">Seu Nome:</label>
+                  <input type="text" id="contactName" required placeholder="Digite seu nome..." class="flex-1 min-w-0 xp-inset px-2 py-1" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="contactSubject" class="w-16 font-semibold text-gray-700">Assunto:</label>
+                  <input type="text" id="contactSubject" required placeholder="Oportunidade, projeto, pesquisa..." class="flex-1 min-w-0 xp-inset px-2 py-1" />
+                </div>
+                <textarea id="contactBody" required aria-label="Mensagem" placeholder="Escreva sua mensagem aqui. Ao enviar, ela é copiada e o meu LinkedIn abre numa nova aba para você colar." class="flex-1 xp-inset p-2 resize-none min-h-[90px]"></textarea>
 
-              // --- RESUMO ---
-              section("Resumo");
-              para(
-                "Estudante de Engenharia de Computação pela UEMA (conclusão 2026). Desenvolvedora de sistemas e pesquisadora com experiência em IA, NLP, Visão Computacional e Full Stack. Co-fundadora da PR3VIA e Software Engineer na LUME. Expertise em Python, FastAPI, LangChain, LangGraph e visão computacional com drones.",
-              );
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="nudgeWindow()" class="xp-outset-btn text-xs" title="Chamar atenção estilo MSN Messenger">
+                    🥴 Chamar Atenção!
+                  </button>
+                  <button type="submit" class="xp-outset-btn font-bold px-4">
+                    📤 Copiar e abrir LinkedIn
+                  </button>
+                </div>
+              </form>
+            </div>
+          `;
 
-              // --- EXPERIÊNCIA ---
-              section("Experiência Profissional");
-              job(
-                "LUME · lumear.ia.br — Meio período · Híbrido",
-                "Software Engineer – AI & Chatbots",
-                "ago 2025 – presente",
-                "Desenvolvimento do primeiro SIG em formato de chat para MEIs. Chatbot de gestão financeira e educacional integrado ao WhatsApp combinando IA generativa, automação de fluxos e integrações financeiras para simplificar a rotina de empreendedores.",
-                "FastAPI, LangChain, LangGraph, Redis, Supabase, Python, Docker",
-              );
-              job(
-                "PR3VIA · pr3via.com.br — Startup incubada UEMA · Híbrido",
-                "Co-fundadora · Pesquisadora em Visão Computacional",
-                "mai 2025 – presente",
-                "Co-fundadora da startup de inovação em visão computacional. Desenvolvimento do MVP para inspeção inteligente com câmeras e drones. Pesquisa e implementação de modelos de visão computacional, coleta e anotação de dados, validação de hipóteses com potenciais clientes.",
-                "OpenCV, Câmera IP, Python, Drone/UAV, P&D",
-              );
-              job(
-                "UEMA – Universidade Estadual do Maranhão",
-                "Estudante de Engenharia de Computação",
-                "2018 – 2026",
-                "Formação em Engenharia de Computação com ênfase em IA, sistemas embarcados e desenvolvimento de software. Pesquisa aplicada, projetos de extensão e empreendedorismo tecnológico.",
-                "",
-              );
+        case 'recycle':
+          return `
+            <div class="flex flex-col h-full bg-[#ece9d8]">
+              <div class="px-3 py-1.5 bg-[#f5f4ea] border-b border-gray-300 flex items-center justify-between text-xs">
+                <span>Itens descartados (${RECYCLE_ITEMS.length} objetos)</span>
+                <button onclick="emptyRecycleBin()" class="xp-outset-btn !py-0.5 !px-2 text-xs">🧹 Esvaziar Lixeira</button>
+              </div>
+              <div id="recycleList" class="flex-1 bg-white p-2.5 overflow-y-auto space-y-2">
+                ${RECYCLE_ITEMS.map((item, idx) => `
+                  <div class="p-2.5 rounded border border-gray-200 hover:bg-blue-50 transition flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                      <span class="text-xl">📄</span>
+                      <div class="min-w-0">
+                        <div class="font-bold text-xs text-gray-900 break-all">${item.name}</div>
+                        <div class="text-[11px] text-gray-600 mt-0.5">${item.note}</div>
+                        <div class="text-[10px] text-gray-400 mt-1">Excluído em: ${item.date} • ${item.size}</div>
+                      </div>
+                    </div>
+                    <button onclick="restoreItem(${idx})" class="xp-outset-btn !px-2 !py-0.5 text-[11px] shrink-0">
+                      Restaurar
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+      }
+    }
 
-              // --- HABILIDADES ---
-              section("Habilidades Técnicas");
-              const skills = [
-                [
-                  "IA & ML:",
-                  "Python, LangChain, LangGraph, FastAPI, TensorFlow, PyTorch, scikit-learn, HuggingFace, BERT",
-                ],
-                [
-                  "Visão Computacional:",
-                  "OpenCV, YOLO, detecção de anomalias, anotação de dados, inspeção com drones",
-                ],
-                [
-                  "Backend & BD:",
-                  "FastAPI, Spring Boot (Java), Redis, Supabase, PostgreSQL, MySQL",
-                ],
-                [
-                  "Frontend:",
-                  "React, Next.js, TypeScript, JavaScript, HTML5, CSS3",
-                ],
-                [
-                  "IoT & Embarcados:",
-                  "ESP32, Arduino, Raspberry Pi, MQTT, C/C++",
-                ],
-                [
-                  "DevOps & Ferramentas:",
-                  "Docker, Git, Linux/Ubuntu, Jupyter, LaTeX,AWS(básico)",
-                ],
-                [
-                  "Idiomas:",
-                  "Português (nativo), Inglês (intermediário), Espanhol (básico)",
-                ],
-              ];
-              skills.forEach(([label, val]) => {
-                checkPage(18);
-                doc.setFontSize(9);
-                doc.setFont("helvetica", "bold");
-                doc.setTextColor(40, 37, 29);
-                text(label, M, y);
-                const lw = doc.getTextWidth(label) + 4;
-                doc.setFont("helvetica", "normal");
-                doc.setTextColor(80, 78, 72);
-                const lines = doc.splitTextToSize(val, W - M * 2 - lw);
-                text(lines, M + lw, y);
-                y += lines.length * 13 + 2;
-              });
-              y += 6;
+    // =========================================================
+    // ABRIR, FOCAR, MINIMIZAR, MAXIMIZAR E FECHAR JANELAS
+    // =========================================================
+    function openApp(appId) {
+      playRetroBeep(580, 0.05);
+      const cfg = APP_CONFIGS[appId];
+      if (!cfg) return;
 
-              // --- PROJETOS ---
-              section("Projetos em Destaque");
-              const projects = [
-                [
-                  "LUME — Chatbot Financeiro e Educacional para MEIs",
-                  "SIG em formato de chat integrado ao WhatsApp para microempreendedores. IA generativa + automação financeira. (lumear.ia.br)",
-                ],
-                [
-                  "PR3VIA — Inspeção Visual com Drones e Câmeras de Vigilância",
-                  "MVP de inspeção inteligente com câmeras e drones. Detecção de anomalias em infraestrutura. (pr3via.com.br)",
-                ],
-                [
-                  "Modelos NLP — HuggingFace",
-                  "Fine-tuning de BERT e modelos de linguagem para PLN em português em parceria com TJMA. (huggingface.co/linembs)",
-                ],
-                [
-                  "IoT com ESP32",
-                  "Sistemas embarcados com ESP32/Raspberry Pi, comunicação MQTT e integração com backends Python.",
-                ],
-              ];
-              projects.forEach(([title, desc]) => {
-                checkPage(32);
-                doc.setFontSize(9);
-                doc.setFont("helvetica", "bold");
-                doc.setTextColor(1, 105, 111);
-                text("▸ " + title, M, y);
-                y += 13;
-                doc.setFont("helvetica", "normal");
-                doc.setTextColor(80, 78, 72);
-                const lines = doc.splitTextToSize(desc, W - M * 2 - 10);
-                text(lines, M + 10, y);
-                y += lines.length * 13 + 4;
-              });
+      const isMobile = window.innerWidth < 768;
+      const isTablet = window.innerWidth >= 768 && window.innerWidth <= 1024;
 
-              // --- FORMAÇÃO ---
-              section("Formação");
-              checkPage(30);
-              doc.setFontSize(9);
-              doc.setFont("helvetica", "bold");
-              doc.setTextColor(40, 37, 29);
-              text("Bacharelado em Engenharia de Computação", M, y);
-              doc.setFont("helvetica", "normal");
-              doc.setTextColor(100, 98, 94);
-              text(
-                "UEMA — Universidade Estadual do Maranhão  |  2018 – 2026 (previsto)",
-                M,
-                y + 13,
-              );
-              y += 30;
+      // Se já estiver aberta, restaura e traz para frente
+      if (openWindows[appId]) {
+        openWindows[appId].minimized = false;
+        const winEl = document.getElementById(`win-${appId}`);
+        if (winEl) {
+          winEl.style.display = 'flex';
+          focusWindow(appId);
+        }
+        renderTaskbar();
+        return;
+      }
 
-              // Footer
-              doc.setFontSize(8);
-              doc.setTextColor(160, 158, 154);
-              text(
-                "Gerado em " +
-                  new Date().toLocaleDateString("pt-BR") +
-                  "  ·  github.com/alinembs  ·  linkedin.com/in/aline-mariana-b83575184",
-                M,
-                H - 25,
-              );
+      // Dimensões proporcionais para Tablet (768px - 1024px)
+      const calcWidth = isTablet ? Math.min(cfg.width, window.innerWidth - 48) : cfg.width;
+      const calcHeight = isTablet ? Math.min(cfg.height, window.innerHeight - 84) : cfg.height;
+      const calcLeft = isTablet ? Math.max(16, Math.round((window.innerWidth - calcWidth) / 2)) : cfg.left;
+      const calcTop = isTablet ? Math.max(16, Math.round((window.innerHeight - 40 - calcHeight) / 2)) : cfg.top;
 
-              doc.save("Aline_Mariana_2026_CV.pdf");
-              status.textContent = "✓ CV baixado com sucesso!";
-            } catch (e) {
-              status.textContent =
-                "Erro ao gerar PDF. Por favor tente novamente.";
-              console.error(e);
-            }
-            btn.disabled = false;
-            btn.innerHTML =
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Gerar e Baixar CV (PDF)';
-            setTimeout(() => {
-              status.textContent = "";
-            }, 4000);
-          }, 100);
-        });
-    </script>
-  </body>
+      openWindows[appId] = {
+        minimized: false,
+        maximized: isMobile,
+        prevRect: {
+          left: `${Math.max(8, Math.round((window.innerWidth - Math.min(cfg.width, window.innerWidth - 24)) / 2))}px`,
+          top: '16px',
+          width: `${Math.min(cfg.width, window.innerWidth - 24)}px`,
+          height: `${Math.min(cfg.height, window.innerHeight - 72)}px`
+        }
+      };
+
+      const container = document.getElementById('windowsContainer');
+      const winEl = document.createElement('div');
+      winEl.id = `win-${appId}`;
+      winEl.className = `xp-window ${isMobile ? 'is-maximized' : ''}`;
+
+      if (isMobile) {
+        winEl.style.left = '0px';
+        winEl.style.top = '0px';
+        winEl.style.width = '100vw';
+        winEl.style.height = 'calc(100dvh - 40px)';
+      } else {
+        winEl.style.width = `${calcWidth}px`;
+        winEl.style.height = `${calcHeight}px`;
+        winEl.style.left = `${calcLeft}px`;
+        winEl.style.top = `${calcTop}px`;
+      }
+      winEl.style.zIndex = ++zIndexCounter;
+
+      winEl.addEventListener('mousedown', () => focusWindow(appId));
+      winEl.addEventListener('touchstart', () => focusWindow(appId), { passive: true });
+
+      winEl.innerHTML = `
+        <div class="xp-titlebar" id="titlebar-${appId}">
+          <div class="flex items-center gap-1.5 truncate pr-2">
+            <span>${cfg.icon}</span>
+            <span class="truncate">${cfg.title}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="event.stopPropagation(); minimizeWindow('${appId}')" class="xp-win-btn xp-win-btn-blue" title="Minimizar">_</button>
+            <button onclick="event.stopPropagation(); toggleMaximizeWindow('${appId}')" class="xp-win-btn xp-win-btn-blue" title="${isMobile ? 'Restaurar' : 'Maximizar'}">${isMobile ? '❐' : '□'}</button>
+            <button onclick="event.stopPropagation(); closeWindow('${appId}')" class="xp-win-btn xp-win-btn-close" title="Fechar">✕</button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-hidden flex flex-col" id="content-${appId}">
+          ${getAppContentHTML(appId)}
+        </div>
+      `;
+
+      container.appendChild(winEl);
+      makeDraggable(winEl, document.getElementById(`titlebar-${appId}`), appId);
+      focusWindow(appId);
+      renderTaskbar();
+    }
+
+    function focusWindow(appId) {
+      activeWindowId = appId;
+      document.querySelectorAll('.xp-window').forEach(w => {
+        w.classList.add('inactive');
+      });
+      const target = document.getElementById(`win-${appId}`);
+      if (target) {
+        target.classList.remove('inactive');
+        target.style.zIndex = ++zIndexCounter;
+      }
+      renderTaskbar();
+    }
+
+    function minimizeWindow(appId) {
+      playRetroBeep(400, 0.04);
+      if (!openWindows[appId]) return;
+      openWindows[appId].minimized = true;
+      const winEl = document.getElementById(`win-${appId}`);
+      if (winEl) winEl.style.display = 'none';
+      if (activeWindowId === appId) activeWindowId = null;
+      renderTaskbar();
+    }
+
+    function toggleMaximizeWindow(appId) {
+      playRetroBeep(640, 0.04);
+      const state = openWindows[appId];
+      const winEl = document.getElementById(`win-${appId}`);
+      if (!state || !winEl) return;
+
+      if (!state.maximized) {
+        state.prevRect = {
+          left: winEl.style.left,
+          top: winEl.style.top,
+          width: winEl.style.width,
+          height: winEl.style.height
+        };
+        winEl.classList.add('is-maximized');
+        winEl.style.left = '0px';
+        winEl.style.top = '0px';
+        winEl.style.width = '100vw';
+        winEl.style.height = 'calc(100dvh - 40px)';
+        state.maximized = true;
+      } else {
+        winEl.classList.remove('is-maximized');
+        if (state.prevRect) {
+          winEl.style.left = state.prevRect.left;
+          winEl.style.top = state.prevRect.top;
+          winEl.style.width = state.prevRect.width;
+          winEl.style.height = state.prevRect.height;
+        }
+        state.maximized = false;
+      }
+      focusWindow(appId);
+    }
+
+    function closeWindow(appId) {
+      playRetroBeep(340, 0.05);
+      delete openWindows[appId];
+      const winEl = document.getElementById(`win-${appId}`);
+      if (winEl) winEl.remove();
+      if (activeWindowId === appId) activeWindowId = null;
+      renderTaskbar();
+    }
+
+    function renderTaskbar() {
+      const tabsContainer = document.getElementById('taskbarTabs');
+      tabsContainer.innerHTML = '';
+
+      Object.keys(openWindows).forEach(appId => {
+        const cfg = APP_CONFIGS[appId];
+        const state = openWindows[appId];
+        const isActive = activeWindowId === appId && !state.minimized;
+
+        const btn = document.createElement('button');
+        btn.className = `task-tab ${isActive ? 'active' : ''}`;
+        btn.innerHTML = `<span>${cfg.icon}</span><span class="truncate">${cfg.shortTitle}</span>`;
+        btn.onclick = () => {
+          if (state.minimized) {
+            openApp(appId);
+          } else if (isActive) {
+            minimizeWindow(appId);
+          } else {
+            focusWindow(appId);
+          }
+        };
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // ARRASTAR JANELAS (MOUSE + TOUCH)
+    // =========================================================
+    function makeDraggable(winEl, handleEl, appId) {
+      let isDragging = false;
+      let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+
+      const onStart = (clientX, clientY) => {
+        if (openWindows[appId]?.maximized) return;
+        isDragging = true;
+        startX = clientX;
+        startY = clientY;
+        initialLeft = winEl.offsetLeft;
+        initialTop = winEl.offsetTop;
+        focusWindow(appId);
+      };
+
+      const onMove = (clientX, clientY) => {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        const maxTop = window.innerHeight - 66;
+        const newTop = Math.max(0, Math.min(maxTop, initialTop + dy));
+        const newLeft = Math.max(-winEl.offsetWidth + 80, Math.min(window.innerWidth - 80, initialLeft + dx));
+        winEl.style.left = `${newLeft}px`;
+        winEl.style.top = `${newTop}px`;
+      };
+
+      const onEnd = () => {
+        isDragging = false;
+      };
+
+      handleEl.addEventListener('mousedown', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        onStart(e.clientX, e.clientY);
+      });
+      document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      document.addEventListener('mouseup', onEnd);
+
+      handleEl.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button')) return;
+        const touch = e.touches[0];
+        onStart(touch.clientX, touch.clientY);
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const touch = e.touches[0];
+        onMove(touch.clientX, touch.clientY);
+      }, { passive: true });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    // =========================================================
+    // INTERAÇÕES ESPECÍFICAS DOS APPS
+    // =========================================================
+    function selectIcon(el) {
+      document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      // Em dispositivos touch (mobile/tablet), um toque simples também abre o app
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 1024;
+      if (isTouchDevice) {
+        const appId = el.getAttribute('data-app');
+        if (appId) openApp(appId);
+      }
+    }
+
+    function setFolderFilter(folderName) {
+      currentFolderFilter = folderName;
+      if (folderName !== 'Todos' && selectedProject.folder !== folderName) {
+        selectedProject = PROJECTS_DATA.find(p => p.folder === folderName) || selectedProject;
+      }
+      const content = document.getElementById('content-projects');
+      if (content) content.innerHTML = getAppContentHTML('projects');
+    }
+
+    function selectProjectItem(projId) {
+      const found = PROJECTS_DATA.find(p => p.id === projId);
+      if (found) {
+        selectedProject = found;
+        const content = document.getElementById('content-projects');
+        if (content) content.innerHTML = getAppContentHTML('projects');
+        const pane = document.getElementById('projectsPane');
+        if (pane) pane.scrollTop = 0;
+      }
+    }
+
+    function switchSkillTab(tab) {
+      const geralPanel = document.getElementById('panel-skill-geral');
+      const hwPanel = document.getElementById('panel-skill-hardware');
+      const tabGeral = document.getElementById('tab-skill-geral');
+      const tabHw = document.getElementById('tab-skill-hardware');
+      if (!geralPanel || !hwPanel) return;
+
+      if (tab === 'geral') {
+        geralPanel.classList.remove('hidden');
+        hwPanel.classList.add('hidden');
+        tabGeral.className = 'px-3 py-1 text-xs font-bold bg-white border-t border-l border-r border-gray-400 rounded-t -mb-px';
+        tabHw.className = 'px-3 py-1 text-xs bg-[#dcd8c8] border-t border-l border-r border-gray-400 rounded-t text-gray-700';
+      } else {
+        geralPanel.classList.add('hidden');
+        hwPanel.classList.remove('hidden');
+        tabHw.className = 'px-3 py-1 text-xs font-bold bg-white border-t border-l border-r border-gray-400 rounded-t -mb-px';
+        tabGeral.className = 'px-3 py-1 text-xs bg-[#dcd8c8] border-t border-l border-r border-gray-400 rounded-t text-gray-700';
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const subject = document.getElementById('contactSubject').value.trim();
+      const body = document.getElementById('contactBody').value.trim();
+      const message = `Olá, Aline! Aqui é ${name}.\n\nAssunto: ${subject}\n\n${body}`;
+      playRetroBeep(780, 0.08);
+      copyText(message, 'Mensagem copiada! Cole no LinkedIn para enviar.');
+      window.open(LINKS.linkedin, '_blank', 'noopener');
+      e.target.reset();
+    }
+
+    function nudgeWindow() {
+      const winEl = document.getElementById('win-contact');
+      if (!winEl) return;
+      playRetroBeep(260, 0.12);
+      showToast('Você acabou de chamar a atenção de Aline Mariana! 🥴');
+      let count = 0;
+      const origLeft = winEl.offsetLeft;
+      const interval = setInterval(() => {
+        winEl.style.left = `${origLeft + (count % 2 === 0 ? 8 : -8)}px`;
+        count++;
+        if (count > 8) {
+          clearInterval(interval);
+          winEl.style.left = `${origLeft}px`;
+        }
+      }, 45);
+    }
+
+    function restoreItem(idx) {
+      const item = RECYCLE_ITEMS[idx];
+      if (item.name.startsWith('Clippy')) {
+        openApp('cv');
+        return;
+      }
+      showToast(`"${item.name}" foi restaurado para a pasta de nostalgia!`);
+    }
+
+    function emptyRecycleBin() {
+      const list = document.getElementById('recycleList');
+      if (list) {
+        list.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-gray-400 text-xs py-10">
+          <span class="text-3xl mb-2">✨</span>
+          <span>A Lixeira está completamente limpa!</span>
+        </div>`;
+      }
+      playRetroBeep(480, 0.06);
+      showToast('Lixeira esvaziada com sucesso!');
+    }
+
+    // =========================================================
+    // MENU INICIAR, PAPEL DE PAREDE, CLIPBOARD E DESLIGAMENTO
+    // =========================================================
+    function toggleStartMenu(forceState) {
+      const menu = document.getElementById('startMenu');
+      const btn = document.getElementById('startBtn');
+      const isHidden = menu.classList.contains('hidden');
+      const nextState = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (nextState) {
+        menu.classList.remove('hidden');
+        btn.classList.add('active');
+        playRetroBeep(520, 0.04);
+      } else {
+        menu.classList.add('hidden');
+        btn.classList.remove('active');
+      }
+    }
+
+    function setWallpaper(wpClass) {
+      const body = document.getElementById('desktopBody');
+      body.className = wpClass;
+      showToast('Papel de parede atualizado!');
+    }
+
+    function openAllApps() {
+      Object.keys(APP_CONFIGS).forEach((id, i) => {
+        setTimeout(() => openApp(id), i * 80);
+      });
+    }
+
+    function closeAllApps() {
+      Object.keys(openWindows).forEach(id => closeWindow(id));
+    }
+
+    function triggerShutdown() {
+      toggleStartMenu(false);
+      playRetroBeep(320, 0.15);
+      const screen = document.getElementById('shutdownScreen');
+      const step1 = document.getElementById('shutdownStep1');
+      const step2 = document.getElementById('shutdownStep2');
+      screen.classList.remove('hidden');
+      step1.classList.remove('hidden');
+      step2.classList.add('hidden');
+
+      setTimeout(() => {
+        step1.classList.add('hidden');
+        step2.classList.remove('hidden');
+      }, 1600);
+    }
+
+    function restartSystem() {
+      playRetroBeep(660, 0.1);
+      document.getElementById('shutdownScreen').classList.add('hidden');
+      showToast('Sistema reiniciado com sucesso!');
+    }
+
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Copie manualmente: ' + text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('xpToast');
+      const text = document.getElementById('xpToastText');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function closeBalloon() {
+      const b = document.getElementById('welcomeBalloon');
+      if (b) b.remove();
+    }
+
+    // Relógio em Tempo Real na Bandeja do Sistema
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('trayClock');
+      if (el) el.textContent = `${hours}:${minutes}`;
+    }
+
+    // Fechar menu Iniciar ao clicar fora
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('startMenu');
+      const btn = document.getElementById('startBtn');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        toggleStartMenu(false);
+      }
+      if (e.target.id === 'desktopArea' || e.target.id === 'iconGrid') {
+        document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+      }
+    });
+
+    // Ajusta janelas maximizadas caso a orientação da tela mude
+    window.addEventListener('resize', () => {
+      Object.keys(openWindows).forEach(appId => {
+        if (openWindows[appId]?.maximized) {
+          const winEl = document.getElementById(`win-${appId}`);
+          if (winEl) {
+            winEl.style.width = '100vw';
+            winEl.style.height = 'calc(100dvh - 40px)';
+          }
+        }
+      });
+    });
+
+    // Inicialização ao carregar a página
+    window.onload = function () {
+      updateClock();
+      setInterval(updateClock, 1000);
+      // Abre automaticamente o "Sobre Mim.txt" na inicialização para apresentação imediata
+      setTimeout(() => openApp('about'), 350);
+    };
+  </script>
+</body>
 </html>
